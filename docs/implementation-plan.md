@@ -1,0 +1,119 @@
+# ADRIAN.OS implementation plan
+
+Status: planning baseline · 2026-11-29. This is a build plan, not finished portfolio copy. The supplied brief stops during the Experience module, so later experience details and any unspecified modules need Adrian's input before publication.
+
+Implementation update · 2026-11-29: The portfolio now uses one continuous page per language. Internal navigation targets anchored sections; project cards jump to their case studies, and former page URLs redirect to those anchors. The shell includes a localized terminal that answers in place, a static CSS identity visual, and reduced-motion-aware reveal animations. Content remains a draft for Adrian’s review. Indexing stays disabled until publication approval. The production build and lint pass locally; browser visual QA remains outstanding.
+
+Content update · 2026-11-29: Adrian supplied his birth date, 23 March 2005, for the About section. Age is calculated from that date in the browser. The Experience timeline uses the month and year dates from his approved profile; details without evidence remain omitted.
+
+## 1. Product rules
+
+**Purpose.** Present Adrian Batista as a software developer and Business Information Systems student who connects engineering, business, and product thinking. The experience should feel like a coherent personal digital ecosystem while remaining useful to recruiters on desktop and mobile.
+
+**Primary audiences.** Recruiters and hiring managers; engineering and product teams; potential collaborators. Their main tasks are to understand Adrian quickly, examine credible work, see his role in team projects, and contact him.
+
+**Content standard.** The [evidence ledger](content-evidence.md) is the source of truth for factual copy. Never turn a proposed component into an invented claim. Label team work, distinguish product facts from personal contributions, and omit unverified dates, metrics, technologies, results, and availability.
+
+**Experience standard.** Make core information accessible without 3D, animations, JavaScript-heavy effects, or recruiter mode. The OS visual language supports the content; it does not obscure it.
+
+## 2. Scope and page flow
+
+`/en`, `/de`, and `/es` each render the same one-page sequence with localized copy:
+
+| Anchor | Visitor task |
+| --- | --- |
+| `#top` | Understand Adrian’s identity and reach the work quickly |
+| `#about` | Read the concise profile and approved language information |
+| `#experience` | Review career and education chronology |
+| `#projects` | Compare ErasmusCompass and ApplAI |
+| `#erasmuscompass`, `#applai` | Read each project’s problem, product, Adrian’s role, and stack where known |
+| `#stack` | See technologies in project context |
+| `#contact` | Contact Adrian through approved links |
+
+The header and internal CTAs scroll to page positions. Language switching keeps the current anchor. Former multi-page URLs redirect to the matching section so existing links remain usable. The terminal is an optional alternative for requesting information in place.
+
+## 3. Architecture
+
+The repository uses Next.js 16.4.6 App Router, React 19.3, TypeScript, and Tailwind 4. Read the installed `node_modules/next/dist/docs/` guides for Next.js changes. The implementation keeps content server-rendered and limits client components to the terminal, language switcher, active section navigation, and reveal behavior.
+
+The page is composed in `app/[locale]/page.tsx`; reusable navigation, project cards, contact, terminal, and animation components live in `components/`. Locale copy and project records are in `lib/content.ts`. The old route files contain redirects only. Structured content remains the default; a database or live API is unnecessary for the current visitor experience.
+
+- Keep GitHub data optional. If live activity is added, fetch server-side with caching and a static fallback; never make the home page depend on the GitHub API being available. Avoid meaningless vanity counts.
+- Do not introduce a database, auth system, analytics, or contact backend without a specific product requirement.
+
+## 4. Design system and interaction
+
+| Token | Value | Intended use |
+| --- | --- | --- |
+| Background | `#101317` | Main canvas |
+| Surface | `#191F24` | Cards and panels |
+| Accent | `#B6F36A` | Focused highlights and primary interactions |
+| Foreground | `#E9EDF0` | Primary text |
+| Muted | `#89939C` | Secondary text |
+| Border | `#303941` | Quiet dividers |
+
+Use Space Grotesk for headings, Inter for body/interface, and JetBrains Mono for technical labels. Define semantic CSS variables for color, type, spacing, radius, shadows, and motion duration before building page variants. Check actual text and interactive contrast; adjust usage where the initial palette fails.
+
+Create a small design prototype for the desktop and mobile home page, then use its decisions across the site. Establish a readable editorial hierarchy, restrained bento cards, and a clear primary CTA. Hover, focus, loading, and empty states should be intentional. Avoid generic neon, glass-heavy panels, and motion that competes with reading.
+
+**Signature 3D identity.** Treat the chrome/glass object as progressive enhancement. Specify its silhouette and static image first. Load React Three Fiber/Three.js only when needed, limit device pixel ratio and geometry/material cost, pause offscreen work, and provide the static image for reduced motion, mobile constraints, or WebGL failure. Mouse response must not be required to understand the page.
+
+**Other interactions.** Section links and project cards should scroll to meaningful positions on the page. The terminal should answer documented commands directly, with the same facts available in normal page sections. Reveal and identity animations should respect reduced motion. Avoid fabricated system or availability indicators.
+
+## 5. Delivery phases
+
+Each phase ends with the stated reviewable artifact and checks. A phase can be split into smaller prompts without changing its acceptance criteria.
+
+### Phase 0 — Evidence and product decisions
+
+**Tasks:** inspect the selected project sources; inspect ErasmusCompass flows and approved assets; request a safe ApplAI README/export or PR list to corroborate Adrian's account; clarify encoway duties by role and project, verify further project details, collect approved personal details and translation preferences. The profile PDF supplies chronology, and Adrian has approved the working-student, apprenticeship, internship, and hospitality roles, contact details, and self-reported languages. ErasmusCompass and ApplAI are the selected featured projects. Record claims and sources in the evidence ledger. Decide which facts can ship in v1.
+
+**Deliverable:** approved content inventory, source links, redacted media list, and outstanding questions. **Gate:** no detailed career entry or personal contribution is published without evidence or Adrian's confirmation. ApplAI's source repository currently returns 404 without authentication, so its technical account is attributed to Adrian until it can be corroborated; do not present the 10-PR count as independently verified.
+
+### Phase 1 — Foundation and visual system
+
+**Tasks:** install only required dependencies; establish locale routing, design tokens, fonts, layout shell, responsive navigation, footer, metadata defaults, basic UI primitives, content types, and static media conventions. Replace starter branding.
+
+**Deliverable:** functional three-locale shell with a polished static home layout. **Gate:** navigation and locale switching work on mobile and keyboard; pages retain meaningful content if optional effects fail; lint, typecheck, and production build pass.
+
+### Phase 2 — Core portfolio pages
+
+**Tasks:** build and refine the Overview, About, Experience, Projects, Stack, and Contact sections on one localized page. Keep reusable project cards, case-study blocks, timeline entries, and contact components. Render only verified records and omit unavailable details.
+
+**Deliverable:** a continuous path from introduction to project evidence and contact. **Gate:** ApplAI and ErasmusCompass have distinct cards and anchored case-study sections; each separates product facts, team context, and Adrian's verified role. Internal links target real sections, and external links resolve.
+
+### Phase 3 — Signature experience
+
+**Tasks:** refine the implemented terminal, active section navigation, and reveal animations. Consider a 3D identity or GitHub activity only if they improve the experience and meet performance and content checks. Recharts is optional and only useful for meaningful verified data.
+
+**Deliverable:** interactive design that improves exploration without hiding core content. **Gate:** reduced-motion mode works, keyboard and touch paths are complete, and optional effects or third-party failures do not remove essential information.
+
+### Phase 4 — Localization, quality, and release
+
+**Tasks:** complete reviewed EN/DE/ES copy and metadata; add locale-aware `lang`, canonical and alternate URLs, Open Graph images, sitemap, and robots rules; check responsive layouts, accessibility, bundle weight, image loading, and form behavior if a form exists. Deploy to a preview and review real devices before production.
+
+**Deliverable:** Vercel-compatible release candidate. **Gate:** all locales have complete sections and anchor navigation; no broken redirects or unverified claims; lint, typecheck, build, accessibility review, and manual mobile/desktop journeys pass. Publish only after Adrian approves content and public destinations.
+
+## 6. Component and feature priorities
+
+| Priority | Components/features | Reason |
+| --- | --- | --- |
+| Required for v1 | Anchor navigation, LanguageSwitcher, hero, SectionHeading, ProjectCard/Grid, anchored case studies, Experience timeline, Contact, footer | Supports core audience tasks |
+| Build when used | Button, Card, Badge, Sheet, Tabs, Tooltip, Accordion, Separator, Skeleton, Avatar, Progress, Input/Textarea/Select | Avoids unused shadcn/ui boilerplate |
+| Enhanced experience | Terminal, active section navigation, reduced-motion-aware reveals, optional 3D identity | Adds product identity after core content works |
+| Conditional | GitHubActivity, Recharts, contact form | Requires clear user value, verified content, or operational need |
+
+## 7. Quality gates and verification
+
+- **Content:** compare each biographical, career, and project statement to the evidence ledger; validate team versus individual wording and source/asset permissions.
+- **Function:** test every locale, anchor navigation, legacy redirects, language switching that preserves the section, project links, terminal commands and window controls, and failure fallbacks.
+- **Accessibility:** semantic headings and landmarks; visible focus; keyboard-operable menus and controls; sufficient contrast; useful alt text; screen-reader labels; reduced-motion handling.
+- **Performance:** server-render main content; lazy-load 3D and other heavy client code; optimize images/fonts; check mobile loading and interaction responsiveness on a production build.
+- **Release:** run `npm run lint`, TypeScript validation (`npx tsc --noEmit`), and `npm run build`; fix concrete failures. Inspect a preview deployment before making it public.
+
+## 8. Remaining work
+
+1. Review EN/DE/ES copy with Adrian and confirm any project details still missing from the evidence ledger.
+2. Complete browser QA on desktop and mobile when local preview access is available, including anchor offsets, language switching, terminal controls, and reduced motion.
+3. Add release metadata and enable indexing only after content and destination approval.
+4. Consider optional 3D or live GitHub activity only after the one-page experience meets accessibility and performance goals.
