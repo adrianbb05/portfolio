@@ -2,23 +2,10 @@
 
 import { useEffect, useRef, useState, type PointerEvent, type WheelEvent } from "react";
 import { type StackSlide } from "@/lib/content";
+import { TechCards } from "@/components/technologies/tech-cards";
 
 const SPEED_PX_PER_SEC = 46;
 const RESUME_DELAY_MS = 1200;
-
-function TechCards({ slide, duplicate = false }: { slide: StackSlide; duplicate?: boolean }) {
-  return (
-    <ul className="tech-carousel-group" aria-hidden={duplicate || undefined}>
-      {slide.items.map((item) => (
-        <li className="stack-tech-card" key={`${slide.id}-${duplicate ? "copy" : "main"}-${item.name}`}>
-          <span className="mono">{item.role}</span>
-          <h4>{item.name}</h4>
-          <p>{item.detail}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function StackCarousel({ slide }: { slide: StackSlide }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -38,15 +25,25 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
   const [inView, setInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  function loopWidth() {
+  function getLoopWidth() {
     const track = trackRef.current;
     const group = track?.querySelector("ul");
-    if (!track || !group) return 0;
-    return group.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    if (!track || !group) {
+      return 0;
+    }
+    return (
+      group.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0)
+    );
   }
 
-  function normalize(value: number, width: number) {
+  function wrapPosition(value: number, width: number) {
     return width > 0 ? ((value % width) + width) % width : 0;
+  }
+
+  function recordPosition(position: number) {
+    positionRef.current = position;
+    lastWrittenRef.current = position;
+    lastObservedRef.current = position;
   }
 
   function pause() {
@@ -63,29 +60,35 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.05 });
+    if (!section) {
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.05,
+    });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!inView || reducedMotion) return;
+    if (!inView || reducedMotion) {
+      return;
+    }
     const viewport = viewportRef.current;
-    if (!viewport) return;
+    if (!viewport) {
+      return;
+    }
     let frame = 0;
     let lastTime = performance.now();
 
     const step = (now: number) => {
       const elapsed = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-      const width = loopWidth();
+      const width = getLoopWidth();
       if (width > 0 && !document.hidden && !draggingRef.current && now >= resumeAtRef.current) {
-        const next = normalize(positionRef.current + SPEED_PX_PER_SEC * elapsed, width);
+        const next = wrapPosition(positionRef.current + SPEED_PX_PER_SEC * elapsed, width);
         viewport.scrollLeft = next;
-        positionRef.current = viewport.scrollLeft;
-        lastWrittenRef.current = viewport.scrollLeft;
-        lastObservedRef.current = viewport.scrollLeft;
+        recordPosition(viewport.scrollLeft);
       }
       frame = requestAnimationFrame(step);
     };
@@ -95,31 +98,39 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
   }, [inView, reducedMotion]);
 
   function handleScroll() {
-    if (reducedMotion) return;
+    if (reducedMotion) {
+      return;
+    }
     const viewport = viewportRef.current;
-    if (!viewport) return;
+    if (!viewport) {
+      return;
+    }
     const current = viewport.scrollLeft;
-    if (!draggingRef.current && Math.abs(current - lastWrittenRef.current) < 1.5) return;
-    const width = loopWidth();
-    if (width <= 0) return;
+    if (!draggingRef.current && Math.abs(current - lastWrittenRef.current) < 1.5) {
+      return;
+    }
+    const width = getLoopWidth();
+    if (width <= 0) {
+      return;
+    }
 
     const delta = current - lastObservedRef.current;
     let next = current;
     if (current >= width) {
-      next = normalize(current, width);
+      next = wrapPosition(current, width);
       viewport.scrollLeft = next;
     } else if (current <= 1 && delta < 0) {
       next = width - 2;
       viewport.scrollLeft = next;
     }
-    positionRef.current = next;
-    lastWrittenRef.current = next;
-    lastObservedRef.current = next;
+    recordPosition(next);
     pause();
   }
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (reducedMotion || event.pointerType !== "mouse" || event.button !== 0) return;
+    if (reducedMotion || event.pointerType !== "mouse" || event.button !== 0) {
+      return;
+    }
     pointerPendingRef.current = true;
     pointerStartXRef.current = event.clientX;
     pointerStartYRef.current = event.clientY;
@@ -138,30 +149,45 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
         pause();
       }
     }
-    if (!draggingRef.current) return;
+    if (!draggingRef.current) {
+      return;
+    }
     const viewport = viewportRef.current;
-    if (!viewport) return;
-    const width = loopWidth();
-    if (width <= 0) return;
-    const next = normalize(dragStartPositionRef.current - (event.clientX - dragStartXRef.current), width);
+    if (!viewport) {
+      return;
+    }
+    const width = getLoopWidth();
+    if (width <= 0) {
+      return;
+    }
+    const next = wrapPosition(
+      dragStartPositionRef.current - (event.clientX - dragStartXRef.current),
+      width,
+    );
     viewport.scrollLeft = next;
-    positionRef.current = next;
-    lastWrittenRef.current = next;
-    lastObservedRef.current = next;
+    recordPosition(next);
     pause();
   }
 
   function endDrag(event: PointerEvent<HTMLDivElement>) {
-    if (!pointerPendingRef.current) return;
+    if (!pointerPendingRef.current) {
+      return;
+    }
     pointerPendingRef.current = false;
-    if (draggingRef.current) pause();
+    if (draggingRef.current) {
+      pause();
+    }
     draggingRef.current = false;
     setDragging(false);
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
   }
 
   function handleWheel(event: WheelEvent<HTMLDivElement>) {
-    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || (event.shiftKey && event.deltaY !== 0)) pause();
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || (event.shiftKey && event.deltaY !== 0)) {
+      pause();
+    }
   }
 
   return (

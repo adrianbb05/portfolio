@@ -2,7 +2,9 @@
 
 Status: planning baseline · 2026-11-29. This is a build plan, not finished portfolio copy. The supplied brief stops during the Experience module, so later experience details and any unspecified modules need Adrian's input before publication.
 
-Implementation update · 2026-11-29: The portfolio now uses one continuous page per language. Internal navigation targets anchored sections; project cards jump to their case studies, and former page URLs redirect to those anchors. The shell includes a localized terminal that answers in place, a static CSS identity visual, and reduced-motion-aware reveal animations. Content remains a draft for Adrian’s review. Indexing stays disabled until publication approval. The production build and lint pass locally; browser visual QA remains outstanding.
+Implementation update · 2026-11-29: The portfolio now uses one continuous page per language. Internal navigation targets anchored sections; project cards jump to their case studies. The shell includes reduced-motion-aware reveal animations. Content remains a draft for Adrian’s review. Indexing stays disabled until publication approval. Browser visual QA remains outstanding.
+
+Structure update · 2026-11-30: Legacy multi-page redirect routes were removed. Each localized page is composed from section components; Technologies has separate carousel and card components. Only the three locale home routes remain.
 
 Identity update · 2026-11-30: The initial abstract hub and WebGL sculpture were superseded by the lambda logo direction below.
 
@@ -40,13 +42,13 @@ Stack update · 2026-11-30: Adrian confirmed GitHub for ErasmusCompass and ApplA
 | `#stack` | See technologies in project context |
 | `#contact` | Contact Adrian through approved links |
 
-The header and internal CTAs scroll to page positions. Language switching keeps the current anchor. Former multi-page URLs redirect to the matching section so existing links remain usable.
+The header and internal CTAs scroll to page positions. Language switching keeps the current anchor.
 
 ## 3. Architecture
 
 The repository uses Next.js 16.4.6 App Router, React 19.3, TypeScript, and Tailwind 4. Read the installed `node_modules/next/dist/docs/` guides for Next.js changes. The implementation keeps content server-rendered and limits client components to the language switcher, active section navigation, and reveal behavior.
 
-The page is composed in `app/[locale]/page.tsx`; reusable navigation, project cards, contact, identity, and animation components live in `components/`. Locale copy and project records are in `lib/content.ts`. The old route files contain redirects only. Structured content remains the default; a database or live API is unnecessary for the current visitor experience.
+The page is composed in `app/[locale]/page.tsx` from `components/sections/`. The Technologies section uses components in `components/technologies/`; reusable navigation, project cards, contact, identity, and animation components also live in `components/`. Locale copy and project records are in `lib/content.ts`. Structured content remains the default; a database or live API is unnecessary for the current visitor experience.
 
 - Keep GitHub data optional. If live activity is added, fetch server-side with caching and a static fallback; never make the home page depend on the GitHub API being available. Avoid meaningless vanity counts.
 - Do not introduce a database, auth system, analytics, or contact backend without a specific product requirement.
@@ -116,7 +118,7 @@ Each phase ends with the stated reviewable artifact and checks. A phase can be s
 ## 7. Quality gates and verification
 
 - **Content:** compare each biographical, career, and project statement to the evidence ledger; validate team versus individual wording and source/asset permissions.
-- **Function:** test every locale, anchor navigation, legacy redirects, language switching that preserves the section, project links, and technology carousel pause/resume behavior.
+- **Function:** test every locale, anchor navigation, language switching that preserves the section, project links, and technology carousel pause/resume behavior.
 - **Accessibility:** semantic headings and landmarks; visible focus; keyboard-operable menus and controls; sufficient contrast; useful alt text; screen-reader labels; reduced-motion handling.
 - **Performance:** server-render main content; avoid heavy client code for decorative effects; optimize images/fonts; check mobile loading and interaction responsiveness on a production build.
 - **Release:** run `npm run lint`, TypeScript validation (`npx tsc --noEmit`), and `npm run build`; fix concrete failures. Inspect a preview deployment before making it public.

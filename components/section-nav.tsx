@@ -19,7 +19,9 @@ export function SectionNav({ locale, mobile = false }: { locale: Locale; mobile?
         let current = "top";
         for (const id of sectionIds) {
           const section = document.getElementById(id);
-          if (section && section.getBoundingClientRect().top <= threshold) current = id;
+          if (section && section.getBoundingClientRect().top <= threshold) {
+            current = id;
+          }
         }
         setActive(current);
       });
@@ -27,11 +29,21 @@ export function SectionNav({ locale, mobile = false }: { locale: Locale; mobile?
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("hashchange", update);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("hashchange", update); };
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("hashchange", update);
+    };
   }, []);
 
   const t = copy[locale];
-  return <nav className={mobile ? "mobile-section-nav" : "desktop-nav"} aria-label={t.navLabel}>
-    {sectionIds.map((id, index) => <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>{t.nav[index]}</a>)}
-  </nav>;
+  return (
+    <nav className={mobile ? "mobile-section-nav" : "desktop-nav"} aria-label={t.navLabel}>
+      {sectionIds.map((id, index) => (
+        <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+          {t.nav[index]}
+        </a>
+      ))}
+    </nav>
+  );
 }

@@ -11,12 +11,18 @@ export function MobileMenu({ locale }: { locale: Locale }) {
   const t = copy[locale];
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
     }
     function onPointerDown(event: MouseEvent) {
-      if (detailsRef.current && !detailsRef.current.contains(event.target as Node)) setOpen(false);
+      if (detailsRef.current && !detailsRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
     }
     window.addEventListener("keydown", onKeyDown);
     document.addEventListener("mousedown", onPointerDown);
@@ -37,9 +43,14 @@ export function MobileMenu({ locale }: { locale: Locale }) {
         {t.menu}
         <span aria-hidden="true">{open ? "✕" : "☰"}</span>
       </summary>
-      <div className="mobile-drawer" onClick={(event) => {
-        if ((event.target as HTMLElement).closest("a")) setOpen(false);
-      }}>
+      <div
+        className="mobile-drawer"
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest("a")) {
+            setOpen(false);
+          }
+        }}
+      >
         <SectionNav locale={locale} mobile />
         <LanguageSwitcher locale={locale} label={t.language} mobile />
       </div>

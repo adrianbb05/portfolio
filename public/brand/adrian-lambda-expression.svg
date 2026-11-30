@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 92" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 92" role="img" aria-labelledby="title desc">
   <title id="title">Adrian Batista lambda expression logo</title>
   <desc id="desc">A compact Java-style lambda arrow points to Adrian Batista's name.</desc>
   <style>
@@ -11,6 +11,6 @@
     @media (prefers-reduced-motion: reduce) { .arrow, .reveal { animation: none; } }
   </style>
   <text class="code" x="10" y="65" fill="#E9ECEC">()</text>
-  <path class="arrow" d="M118 47h58m-15-14 15 14-15 14"/>
-  <text class="name reveal" x="203" y="63" fill="#E9ECEC">Adrian Batista</text>
+  <path class="arrow" d="M88 47h58m-15-14 15 14-15 14"/>
+  <text class="name reveal" x="173" y="63" fill="#E9ECEC">Adrian Batista</text>
 </svg>

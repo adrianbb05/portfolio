@@ -1,18 +1,40 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import { email, github, linkedin, type Locale } from "@/lib/content";
 
 type Entry = { id: number; command: string; output: string[] };
 type Topic = "about" | "projects" | "applai" | "erasmus" | "experience" | "skills" | "contact";
 
 function renderTerminalLine(line: string) {
-  if (!line) return "\u00a0";
-  return line.split(/(https:\/\/[^\s]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi).map((part, index) => {
-    if (part.startsWith("https://")) return <a key={index} href={part} target="_blank" rel="noopener noreferrer">{part}</a>;
-    if (/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(part)) return <a key={index} href={`mailto:${part}`}>{part}</a>;
-    return part;
-  });
+  if (!line) {
+    return "\u00a0";
+  }
+  return line
+    .split(/(https:\/\/[^\s]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi)
+    .map((part, index) => {
+      if (part.startsWith("https://")) {
+        return (
+          <a key={index} href={part} target="_blank" rel="noopener noreferrer">
+            {part}
+          </a>
+        );
+      }
+      if (/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(part)) {
+        return (
+          <a key={index} href={`mailto:${part}`}>
+            {part}
+          </a>
+        );
+      }
+      return part;
+    });
 }
 
 const terminalCopy = {
@@ -241,25 +263,78 @@ const terminalCopy = {
 } as const;
 
 function resolveTopic(raw: string): Topic | "help" | "clear" | null {
-  const q = raw.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
-  if (!q) return null;
-  if (/^(clear|cls|limpiar)$/.test(q)) return "clear";
-  if (/^(help|hilfe|ayuda|\?|hi|hello|hallo|hola)$/.test(q)) return "help";
-  if (/^(whoami|pwd|about|uber|sobre)$/.test(q)) return "about";
-  if (/^(ls|ls projects|dir|projects|projekte|proyectos)$/.test(q)) return "projects";
-  if (/^(cat )?projects\/(applai|apply)$/.test(q)) return "applai";
-  if (/^(cat )?projects\/(erasmus|erasmuscompass)$/.test(q)) return "erasmus";
-  if (/^(experience|erfahrung|experiencia|education|bildung|formacion)$/.test(q)) return "experience";
-  if (/^(skills|stack|technologien|tecnologias)$/.test(q)) return "skills";
-  if (/^(contact|kontakt|contacto)$/.test(q)) return "contact";
-  if (/applai|apply|cover.?letter|anschreiben|carta/.test(q)) return "applai";
-  if (/erasmus|compass/.test(q)) return "erasmus";
-  if (/project|projekt|proyect|portfolio/.test(q)) return "projects";
-  if (/experien|erfahr|career|karrier|trayector|encoway|cpq|ausbildung|practica|arbeit|educat|bildung|formacion|univ|stud|bremen|neusta/.test(q)) return "experience";
-  if (/skill|stack|tech|technolog|java|react|sql|docker|next|vercel|typescript|supabase|ollama|llama|drizzle|tailwind|shadcn|seo|rest|traefik|spring/.test(q)) return "skills";
-  if (/contact|kontakt|email|e-mail|correo|mail|reach/.test(q)) return "contact";
-  if (/github|linkedin|link|enlace/.test(q)) return "contact";
-  if (/about|uber|sobre|who|wer|quien|adrian|lang|sprache|idioma|english|german|spanish|catalan|deutsch|espanol/.test(q)) return "about";
+  const q = raw
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ");
+  if (!q) {
+    return null;
+  }
+  if (/^(clear|cls|limpiar)$/.test(q)) {
+    return "clear";
+  }
+  if (/^(help|hilfe|ayuda|\?|hi|hello|hallo|hola)$/.test(q)) {
+    return "help";
+  }
+  if (/^(whoami|pwd|about|uber|sobre)$/.test(q)) {
+    return "about";
+  }
+  if (/^(ls|ls projects|dir|projects|projekte|proyectos)$/.test(q)) {
+    return "projects";
+  }
+  if (/^(cat )?projects\/(applai|apply)$/.test(q)) {
+    return "applai";
+  }
+  if (/^(cat )?projects\/(erasmus|erasmuscompass)$/.test(q)) {
+    return "erasmus";
+  }
+  if (/^(experience|erfahrung|experiencia|education|bildung|formacion)$/.test(q)) {
+    return "experience";
+  }
+  if (/^(skills|stack|technologien|tecnologias)$/.test(q)) {
+    return "skills";
+  }
+  if (/^(contact|kontakt|contacto)$/.test(q)) {
+    return "contact";
+  }
+  if (/applai|apply|cover.?letter|anschreiben|carta/.test(q)) {
+    return "applai";
+  }
+  if (/erasmus|compass/.test(q)) {
+    return "erasmus";
+  }
+  if (/project|projekt|proyect|portfolio/.test(q)) {
+    return "projects";
+  }
+  if (
+    /experien|erfahr|career|karrier|trayector|encoway|cpq|ausbildung|practica|arbeit|educat|bildung|formacion|univ|stud|bremen|neusta/.test(
+      q,
+    )
+  ) {
+    return "experience";
+  }
+  if (
+    /skill|stack|tech|technolog|java|react|sql|docker|next|vercel|typescript|supabase|ollama|llama|drizzle|tailwind|shadcn|seo|rest|traefik|spring/.test(
+      q,
+    )
+  ) {
+    return "skills";
+  }
+  if (/contact|kontakt|email|e-mail|correo|mail|reach/.test(q)) {
+    return "contact";
+  }
+  if (/github|linkedin|link|enlace/.test(q)) {
+    return "contact";
+  }
+  if (
+    /about|uber|sobre|who|wer|quien|adrian|lang|sprache|idioma|english|german|spanish|catalan|deutsch|espanol/.test(
+      q,
+    )
+  ) {
+    return "about";
+  }
   return null;
 }
 
@@ -293,29 +368,49 @@ export function Terminal({ locale }: { locale: Locale }) {
   }
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     inputRef.current?.focus();
-    return () => { document.body.style.overflow = previousOverflow; };
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
   }, [open]);
-  useEffect(() => { if (open && outputRef.current) outputRef.current.scrollTop = outputRef.current.scrollHeight; }, [entries, open]);
+  useEffect(() => {
+    if (open && outputRef.current) {
+      outputRef.current.scrollTop = outputRef.current.scrollHeight;
+    }
+  }, [entries, open]);
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        if (open) minimizeTerminal();
-        else setOpen(true);
+        if (open) {
+          minimizeTerminal();
+        } else {
+          setOpen(true);
+        }
       }
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "l" && open) {
-        event.preventDefault(); setEntries([]);
+        event.preventDefault();
+        setEntries([]);
       }
-      if (event.key === "Escape" && open) minimizeTerminal();
+      if (event.key === "Escape" && open) {
+        minimizeTerminal();
+      }
       if (event.key === "Tab" && open && panelRef.current) {
-        const focusable = [...panelRef.current.querySelectorAll<HTMLElement>('button, input, a')];
-        const first = focusable[0], last = focusable.at(-1);
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        const focusable = [...panelRef.current.querySelectorAll<HTMLElement>("button, input, a")];
+        const first = focusable[0],
+          last = focusable.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -324,36 +419,142 @@ export function Terminal({ locale }: { locale: Locale }) {
 
   function execute(value: string) {
     const command = value.trim();
-    if (!command) return;
+    if (!command) {
+      return;
+    }
     commandHistory.current.push(command);
     historyIndex.current = commandHistory.current.length;
     const topic = resolveTopic(command);
-    if (topic === "clear") setEntries([]);
-    else {
+    if (topic === "clear") {
+      setEntries([]);
+    } else {
       const id = nextEntryId.current++;
-      setEntries(current => [...current, { id, command, output: topic ? [...t[topic]] : [t.unknown] }].slice(-24));
+      setEntries((current) =>
+        [...current, { id, command, output: topic ? [...t[topic]] : [t.unknown] }].slice(-24),
+      );
     }
     setQuery("");
     inputRef.current?.focus();
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); execute(query); }
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    execute(query);
+  }
   function inputKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
-    if (event.key === "ArrowUp") { event.preventDefault(); historyIndex.current = Math.max(0, historyIndex.current - 1); setQuery(commandHistory.current[historyIndex.current] ?? ""); }
-    if (event.key === "ArrowDown") { event.preventDefault(); historyIndex.current = Math.min(commandHistory.current.length, historyIndex.current + 1); setQuery(commandHistory.current[historyIndex.current] ?? ""); }
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      historyIndex.current = Math.max(0, historyIndex.current - 1);
+      setQuery(commandHistory.current[historyIndex.current] ?? "");
+    }
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      historyIndex.current = Math.min(commandHistory.current.length, historyIndex.current + 1);
+      setQuery(commandHistory.current[historyIndex.current] ?? "");
+    }
   }
 
-  return <>
-    <button ref={launcherRef} type="button" className="terminal-launcher" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}><span className="terminal-symbol" aria-hidden="true">&gt;_</span>{t.launch}<kbd>⌘ K</kbd></button>
-    {open && <div className="terminal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) minimizeTerminal(); }}>
-      <section ref={panelRef} className={`terminal-panel${maximized ? " terminal-panel-maximized" : ""}`} role="dialog" aria-modal="true" aria-label={t.title}>
-        <div className="terminal-titlebar"><div className="terminal-window-dots"><button type="button" className="terminal-control-close" onClick={closeTerminal} aria-label={t.close} title={t.close}/><button type="button" className="terminal-control-minimize" onClick={minimizeTerminal} aria-label={t.minimize} title={t.minimize}/><button type="button" className="terminal-control-maximize" onClick={() => setMaximized(value => !value)} aria-label={maximized ? t.restore : t.maximize} aria-pressed={maximized} title={maximized ? t.restore : t.maximize}/></div><strong>{t.title}</strong><span aria-hidden="true"/></div>
-        <div ref={outputRef} className="terminal-output" role="log" aria-live="polite" aria-relevant="additions text">
-          <div className="terminal-welcome"><strong>{t.welcome}</strong><span>{t.start}</span></div>
-          {entries.map((entry) => <div className="terminal-entry" key={entry.id}><div className="terminal-command"><span>adrian@os:~$</span> {entry.command}</div><div className="terminal-response">{entry.output.map((line, lineIndex) => <div key={lineIndex}>{renderTerminalLine(line)}</div>)}</div></div>)}
+  return (
+    <>
+      <button
+        ref={launcherRef}
+        type="button"
+        className="terminal-launcher"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => setOpen(true)}
+      >
+        <span className="terminal-symbol" aria-hidden="true">
+          &gt;_
+        </span>
+        {t.launch}
+        <kbd>⌘ K</kbd>
+      </button>
+      {open && (
+        <div
+          className="terminal-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              minimizeTerminal();
+            }
+          }}
+        >
+          <section
+            ref={panelRef}
+            className={`terminal-panel${maximized ? " terminal-panel-maximized" : ""}`}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.title}
+          >
+            <div className="terminal-titlebar">
+              <div className="terminal-window-dots">
+                <button
+                  type="button"
+                  className="terminal-control-close"
+                  onClick={closeTerminal}
+                  aria-label={t.close}
+                  title={t.close}
+                />
+                <button
+                  type="button"
+                  className="terminal-control-minimize"
+                  onClick={minimizeTerminal}
+                  aria-label={t.minimize}
+                  title={t.minimize}
+                />
+                <button
+                  type="button"
+                  className="terminal-control-maximize"
+                  onClick={() => setMaximized((value) => !value)}
+                  aria-label={maximized ? t.restore : t.maximize}
+                  aria-pressed={maximized}
+                  title={maximized ? t.restore : t.maximize}
+                />
+              </div>
+              <strong>{t.title}</strong>
+              <span aria-hidden="true" />
+            </div>
+            <div
+              ref={outputRef}
+              className="terminal-output"
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions text"
+            >
+              <div className="terminal-welcome">
+                <strong>{t.welcome}</strong>
+                <span>{t.start}</span>
+              </div>
+              {entries.map((entry) => (
+                <div className="terminal-entry" key={entry.id}>
+                  <div className="terminal-command">
+                    <span>adrian@os:~$</span> {entry.command}
+                  </div>
+                  <div className="terminal-response">
+                    {entry.output.map((line, lineIndex) => (
+                      <div key={lineIndex}>{renderTerminalLine(line)}</div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <form className="terminal-form" onSubmit={submit}>
+              <label htmlFor="terminal-query">adrian@os:~$</label>
+              <input
+                ref={inputRef}
+                id="terminal-query"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={inputKeyDown}
+                aria-label={t.input}
+                autoComplete="off"
+                spellCheck={false}
+              />
+              <button type="submit">{t.run}</button>
+            </form>
+          </section>
         </div>
-        <form className="terminal-form" onSubmit={submit}><label htmlFor="terminal-query">adrian@os:~$</label><input ref={inputRef} id="terminal-query" value={query} onChange={event => setQuery(event.target.value)} onKeyDown={inputKeyDown} aria-label={t.input} autoComplete="off" spellCheck={false}/><button type="submit">{t.run}</button></form>
-      </section>
-    </div>}
-  </>;
+      )}
+    </>
+  );
 }

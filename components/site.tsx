@@ -2,7 +2,15 @@ import Image from "next/image";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { MobileMenu } from "@/components/mobile-menu";
 import { SectionNav } from "@/components/section-nav";
-import { copy, email, github, linkedin, projectContent, projectType, type Locale } from "@/lib/content";
+import {
+  copy,
+  email,
+  github,
+  linkedin,
+  projectContent,
+  projectType,
+  type Locale,
+} from "@/lib/content";
 
 export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
@@ -14,12 +22,22 @@ export function Header({ locale }: { locale: Locale }) {
     <header className="site-header">
       <div className="site-header-inner container">
         <a href="#top" className="wordmark" aria-label={`Adrian Batista · ${t.nav[0]}`}>
-          <Image className="lambda-header-logo" src="/brand/adrian-lambda-expression.svg" alt="" width={545} height={92} unoptimized priority />
+          <Image
+            className="lambda-header-logo"
+            src="/brand/adrian-lambda-expression.svg"
+            alt=""
+            width={515}
+            height={92}
+            unoptimized
+            priority
+          />
         </a>
         <SectionNav locale={locale} />
         <div className="header-actions">
           <LanguageSwitcher locale={locale} label={t.language} />
-          <a className="header-contact" href={`mailto:${email}`}>{t.headerCta} <Arrow diagonal /></a>
+          <a className="header-contact" href={`mailto:${email}`}>
+            {t.headerCta} <Arrow diagonal />
+          </a>
         </div>
         <MobileMenu key={locale} locale={locale} />
       </div>
@@ -33,12 +51,27 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <div className="footer-brand"><Image className="lambda-footer-logo" src="/brand/adrian-lambda-symbol.svg" alt="Adrian Batista" width={440} height={92} unoptimized /></div>
+          <div className="footer-brand">
+            <Image
+              className="lambda-footer-logo"
+              src="/brand/adrian-lambda-symbol.svg"
+              alt="Adrian Batista"
+              width={440}
+              height={92}
+              unoptimized
+            />
+          </div>
         </div>
         <div className="footer-links">
-          <a href={`mailto:${email}`}>{t.email} <Arrow diagonal /></a>
-          <a href={linkedin} target="_blank" rel="noopener noreferrer">{t.linkedin} <Arrow diagonal /></a>
-          <a href={github} target="_blank" rel="noopener noreferrer">{t.github} <Arrow diagonal /></a>
+          <a href={`mailto:${email}`}>
+            {t.email} <Arrow diagonal />
+          </a>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer">
+            {t.linkedin} <Arrow diagonal />
+          </a>
+          <a href={github} target="_blank" rel="noopener noreferrer">
+            {t.github} <Arrow diagonal />
+          </a>
         </div>
         <div className="footer-bottom">
           <span>© 2026 Adrian Batista Beringer</span>
@@ -67,13 +100,19 @@ export function Contact({ locale }: { locale: Locale }) {
             <h2>{t.contactTitle}</h2>
             <p>{t.contactText}</p>
           </div>
-          <a className="button button-primary" href={`mailto:${email}`}>{t.email} <Arrow diagonal /></a>
+          <a className="button button-primary" href={`mailto:${email}`}>
+            {t.email} <Arrow diagonal />
+          </a>
         </div>
         <div className="contact-meta">
           <a href={`mailto:${email}`}>{email}</a>
           <div className="contact-meta-links">
-            <a href={github} target="_blank" rel="noopener noreferrer">github.com/adrianbb05</a>
-            <a href={linkedin} target="_blank" rel="noopener noreferrer">{t.linkedin} <Arrow diagonal /></a>
+            <a href={github} target="_blank" rel="noopener noreferrer">
+              github.com/adrianbb05
+            </a>
+            <a href={linkedin} target="_blank" rel="noopener noreferrer">
+              {t.linkedin} <Arrow diagonal />
+            </a>
           </div>
         </div>
       </div>
@@ -87,7 +126,9 @@ export function ProjectCard({ locale, slug }: { locale: Locale; slug: string }) 
     <a href={`#${slug}`} className={`project-card project-card-compact project-${slug}`}>
       <div className="project-card-top">
         <span className="mono">{projectType(locale, slug)}</span>
-        <span className="project-arrow" aria-hidden="true">↓</span>
+        <span className="project-arrow" aria-hidden="true">
+          ↓
+        </span>
       </div>
       <div className="project-card-body">
         <h3>{content.title}</h3>
