@@ -18,6 +18,7 @@ const mono = localFont({
   src: "../fonts/JetBrainsMono.ttf",
   variable: "--font-mono",
   display: "swap",
+  preload: false,
 });
 
 export function generateStaticParams() {

@@ -143,7 +143,7 @@ export function ProjectLogo({ slug }: { slug: string }) {
   return (
     <Image
       className={`project-logo project-logo-${slug}`}
-      src={erasmus ? "/projects/erasmuscompass-logo.png" : "/projects/applai-logo.svg"}
+      src={erasmus ? "/projects/erasmuscompass-logo.webp" : "/projects/applai-logo.svg"}
       alt=""
       width={erasmus ? 320 : 150}
       height={erasmus ? 299 : 246}
