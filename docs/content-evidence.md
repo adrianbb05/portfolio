@@ -1,6 +1,6 @@
-# ADRIAN.OS content evidence
+# Adrian Batista Beringer content evidence
 
-Last checked: 2026-11-29. This ledger separates public facts from the unanswered questions needed for portfolio copy. Recheck live sources before publication because sites and repositories change.
+Last checked: 2026-11-30. This ledger separates public facts from the unanswered questions needed for portfolio copy. Recheck live sources before publication because sites and repositories change.
 
 ## Verified from Adrian's brief
 
@@ -18,7 +18,9 @@ Last checked: 2026-11-29. This ledger separates public facts from the unanswered
 
 | Claim or decision | Public use and boundary |
 | --- | --- |
-| Preferred full display name: **Adrian Batista Beringer** | Use this spelling without an accent in portfolio identity. `ADRIAN.OS` remains the product name. |
+| Preferred full display and brand name: **Adrian Batista Beringer** | Adrian chose this name on 2026-11-30, replacing `ADRIAN.OS`. Use this spelling without an accent in public identity. |
+| Short logo name: **Adrian Batista** | Adrian chose this shorter form for the lambda logo on 2026-11-30. Keep the full name for biographical copy and metadata. |
+| Spanish degree wording: **Informática Empresarial** | Adrian requested this wording in Spanish instead of “Informática de Gestión.” Apply it consistently to Spanish portfolio copy. |
 | Date of birth: **23 March 2005** | Adrian supplied this directly for the About section on 2026-11-29. He was 21 on that date. Calculate the displayed age from the date of birth so it does not become stale. |
 | Include working-student, apprenticeship, IT internship, and hospitality roles | The résumé's dates, employers, and role titles can inform the Experience timeline. Keep the hospitality roles in scope. |
 | At encoway, Adrian worked on product development, including core functionality, and project development, including customizing core functionality for clients in the CPQ (Configure, Price, Quote) domain | This is Adrian's description of his work across encoway (CPQ confirmed by Adrian on 2026-11-29). Do not assign individual tasks to a specific role or project without more detail. Do not name clients or disclose client implementations. |
@@ -26,6 +28,7 @@ Last checked: 2026-11-29. This ledger separates public facts from the unanswered
 | Contact details and language information from the supplied résumé may be used | Languages are self-reported; do not imply certificates or formal proof of proficiency. |
 | Featured project cards: ErasmusCompass and ApplAI | Interpret Adrian's “Apply” as ApplAI given the immediately preceding ApplAI description; confirm only if he meant a different project. Do not add other public repositories as featured projects without a separate selection. |
 | Job experience technologies: REST, Java, Spring Boot, React, SQL, Docker, and Traefik | Adrian directly supplied these for the Tech Stack section on 2026-11-29. The list is not assigned to a specific employer, role, or project. |
+| GitHub for ErasmusCompass and ApplAI; GitLab for job experience | Adrian directly supplied these additions for the Tech Stack section on 2026-11-30. GitLab is not assigned to a specific employer, role, or project. |
 
 ### ApplAI: owner-provided project account
 

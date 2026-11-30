@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 92" role="img" aria-labelledby="title desc">
+  <title id="title">Adrian Batista lambda expression logo</title>
+  <desc id="desc">A compact Java-style lambda arrow points to Adrian Batista's name.</desc>
+  <style>
+    .code { font: 650 53px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: -.09em; }
+    .name { font: 660 47px/1 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -.055em; }
+    .arrow { fill: none; stroke: #B6F36A; stroke-width: 6; stroke-linecap: square; stroke-linejoin: miter; stroke-dasharray: 64; animation: draw .7s .2s ease-out both; }
+    .reveal { animation: appear .55s .65s ease-out both; }
+    @keyframes draw { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
+    @keyframes appear { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { .arrow, .reveal { animation: none; } }
+  </style>
+  <text class="code" x="10" y="65" fill="#E9ECEC">()</text>
+  <path class="arrow" d="M118 47h58m-15-14 15 14-15 14"/>
+  <text class="name reveal" x="203" y="63" fill="#E9ECEC">Adrian Batista</text>
+</svg>

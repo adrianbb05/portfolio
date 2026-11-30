@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Age } from "@/components/age";
+import { BrandObject } from "@/components/brand-object";
 import { LanguageOverview } from "@/components/language-overview";
 import { Reveal } from "@/components/reveal";
 import { Arrow, Contact, ProjectCard, ProjectLogo, SectionHeading } from "@/components/site";
@@ -71,14 +72,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           </h1>
           <p>{t.heroText}</p>
         </div>
-        <div className="hero-visual" aria-hidden="true">
-          <div className="hero-grid" />
-          <div className="orbit orbit-outer" />
-          <div className="orbit orbit-inner" />
-          <div className="hero-object">
-            <span className="object-a">A</span>
-            <span className="object-sheen" />
-          </div>
+        <div className="hero-visual">
+          <BrandObject locale={locale} />
         </div>
       </section>
 
@@ -159,7 +154,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             <Reveal as="article" variant="rise">
               <span className="mono">2026 — 2029</span>
               <h4>{t.edu1}</h4>
-              <p>University of Bremen</p>
+              <p>{t.university}</p>
               <small>{t.edu1Note}</small>
             </Reveal>
             <Reveal as="article" variant="rise" delay={90}>
@@ -185,14 +180,12 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </section>
 
       <section id="stack" className="one-page-section container stack-section" tabIndex={-1}>
-        <Reveal variant="fade">
-          <SectionHeading title={t.stackTitle} text={t.stackSubtitle} />
-          <div className="stack-contexts">
-            {t.stackSlides.map((slide) => (
-              <StackCarousel key={slide.id} slide={slide} />
-            ))}
-          </div>
-        </Reveal>
+        <SectionHeading title={t.stackTitle} text={t.stackSubtitle} />
+        <div className="stack-contexts">
+          {t.stackSlides.map((slide) => (
+            <StackCarousel key={slide.id} slide={slide} />
+          ))}
+        </div>
       </section>
 
       <Reveal variant="scale">

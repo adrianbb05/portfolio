@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as Reac
 import { email, github, linkedin, type Locale } from "@/lib/content";
 
 type Entry = { id: number; command: string; output: string[] };
-type Topic = "about" | "projects" | "applai" | "erasmus" | "experience" | "skills" | "contact" | "links";
+type Topic = "about" | "projects" | "applai" | "erasmus" | "experience" | "skills" | "contact";
 
 function renderTerminalLine(line: string) {
   if (!line) return "\u00a0";
@@ -24,7 +24,7 @@ const terminalCopy = {
     restore: "Restore terminal size",
     title: "adrian@os: ~",
     welcome: "Adrian Batista Beringer",
-    start: "Type help for commands, or ask a question.",
+    start: "Type help to see the commands, or ask a question.",
     input: "Enter a command or question",
     run: "Run",
     unknown: "Command not found. Type help to see what is available.",
@@ -37,7 +37,6 @@ const terminalCopy = {
       "  experience             Work and education",
       "  skills                 Technologies",
       "  contact                Contact details",
-      "  links                  GitHub and LinkedIn",
       "  clear                  Clear the terminal",
       "",
       "You can also ask a question in plain language.",
@@ -45,9 +44,9 @@ const terminalCopy = {
     about: [
       "Adrian Batista Beringer",
       "Software developer and Business Information Systems student in Bremen.",
-      "At encoway, I work in the CPQ (Configure, Price, Quote) domain across product development (core functionality) and project development (client adaptations).",
+      "At encoway, I develop core CPQ (Configure, Price, Quote) product features and adapt them for clients in project work.",
       "I founded and develop ErasmusCompass.",
-      "Languages: Spanish & German (native/bilingual), Catalan & English (professional working).",
+      "Languages: Spanish and German (native or bilingual); Catalan and English (professional working proficiency).",
     ],
     projects: [
       "projects/",
@@ -59,14 +58,14 @@ const terminalCopy = {
     applai: [
       "ApplAI · team project",
       "A dashboard for generating, editing, saving, and organizing AI-assisted cover letters.",
-      "Stack: Next.js, Tailwind CSS, shadcn/ui, Supabase, Drizzle ORM, Llama / Ollama, Docker.",
-      "My contributions: database setup, onboarding, LLM integration, cover-letter workflows, dashboard components, refactoring, and service documentation.",
+      "Stack: Next.js, Tailwind CSS, shadcn/ui, Supabase, Drizzle ORM, Llama / Ollama, Docker, GitHub.",
+      "I contributed to database setup, onboarding, LLM integration, cover-letter workflows, dashboard components, refactoring, and service documentation as part of the team.",
     ],
     erasmus: [
       "ErasmusCompass · founder and developer",
       "A city-by-city guide where students discover and share places and advice.",
       "Visitors can choose a city, search and sort tips, and read details and discussions.",
-      "Stack: Next.js, Supabase, Vercel, SEO, shadcn/ui, Tailwind CSS.",
+      "Stack: Next.js, Supabase, Vercel, SEO, shadcn/ui, Tailwind CSS, GitHub.",
       "Website: https://www.erasmuscompass.com/en/about",
     ],
     experience: [
@@ -83,14 +82,13 @@ const terminalCopy = {
     ],
     skills: [
       "Technology",
-      "  Job experience  REST · Java · Spring Boot · React · SQL · Docker · Traefik",
-      "  ErasmusCompass  Next.js · Supabase · Vercel · SEO · shadcn/ui · Tailwind CSS",
-      "  ApplAI          Next.js · Tailwind CSS · shadcn/ui · Supabase · Drizzle ORM · Llama / Ollama · Docker",
+      "  Job experience  REST · Java · Spring Boot · React · SQL · Docker · Traefik · GitLab",
+      "  ErasmusCompass  Next.js · Supabase · Vercel · SEO · shadcn/ui · Tailwind CSS · GitHub",
+      "  ApplAI          Next.js · Tailwind CSS · shadcn/ui · Supabase · Drizzle ORM · Llama / Ollama · Docker · GitHub",
       "",
-      "Technologies are scoped to the named project or job experience.",
+      "Each technology belongs to the named project or to my professional experience.",
     ],
     contact: [`Email     ${email}`, `GitHub    ${github}`, `LinkedIn  ${linkedin}`],
-    links: [`GitHub    ${github}`, `LinkedIn  ${linkedin}`, `Email     ${email}`],
   },
   de: {
     launch: "Terminal",
@@ -100,9 +98,9 @@ const terminalCopy = {
     restore: "Terminalgröße wiederherstellen",
     title: "adrian@os: ~",
     welcome: "Adrian Batista Beringer",
-    start: "Gib help ein oder stelle eine Frage.",
+    start: "Gib help ein, um die Befehle zu sehen, oder stelle eine Frage.",
     input: "Befehl oder Frage eingeben",
-    run: "Starten",
+    run: "Ausführen",
     unknown: "Befehl nicht gefunden. Gib help ein, um die Befehle zu sehen.",
     help: [
       "Verfügbare Befehle",
@@ -113,17 +111,16 @@ const terminalCopy = {
       "  experience             Arbeit und Ausbildung",
       "  skills                 Technologien",
       "  contact                Kontakt",
-      "  links                  GitHub und LinkedIn",
       "  clear                  Terminal leeren",
       "",
-      "Du kannst auch eine Frage formulieren.",
+      "Du kannst auch eine Frage in eigenen Worten stellen.",
     ],
     about: [
       "Adrian Batista Beringer",
       "Softwareentwickler und Wirtschaftsinformatik-Student in Bremen.",
-      "Bei encoway arbeite ich im CPQ-Umfeld (Configure, Price, Quote) in der Produkt- (Kernfunktionen) und Projektentwicklung (Anpassungen für Kunden).",
+      "Bei encoway entwickle ich CPQ-Kernfunktionen (Configure, Price, Quote) und passe sie in Projekten an Kundenbedürfnisse an.",
       "Ich habe ErasmusCompass gegründet und entwickle das Produkt.",
-      "Sprachen: Spanisch & Deutsch (Muttersprache/zweisprachig), Katalanisch & Englisch (beruflich).",
+      "Sprachen: Spanisch und Deutsch (muttersprachlich oder zweisprachig); Katalanisch und Englisch (beruflich einsetzbar).",
     ],
     projects: [
       "projects/",
@@ -135,38 +132,37 @@ const terminalCopy = {
     applai: [
       "ApplAI · Teamprojekt",
       "Ein Dashboard zum Erstellen, Bearbeiten, Speichern und Organisieren KI-gestützter Anschreiben.",
-      "Stack: Next.js, Tailwind CSS, shadcn/ui, Supabase, Drizzle ORM, Llama / Ollama, Docker.",
-      "Meine Beiträge: Datenbank, Onboarding, LLM-Integration, Anschreiben-Workflows, Dashboard-Komponenten, Refactoring und Service-Dokumentation.",
+      "Stack: Next.js, Tailwind CSS, shadcn/ui, Supabase, Drizzle ORM, Llama / Ollama, Docker, GitHub.",
+      "Im Team habe ich an Datenbank-Setup, Onboarding, LLM-Integration, Abläufen rund um Anschreiben, Dashboard-Komponenten, Refactoring und Service-Dokumentation mitgearbeitet.",
     ],
     erasmus: [
       "ErasmusCompass · Gründer und Entwickler",
       "Ein Stadtführer, in dem Studierende Orte und Tipps entdecken und teilen.",
       "Besucher können eine Stadt wählen, Tipps suchen und sortieren sowie Details und Diskussionen lesen.",
-      "Stack: Next.js, Supabase, Vercel, SEO, shadcn/ui, Tailwind CSS.",
+      "Stack: Next.js, Supabase, Vercel, SEO, shadcn/ui, Tailwind CSS, GitHub.",
       "Website: https://www.erasmuscompass.com/en/about",
     ],
     experience: [
       "Erfahrung",
-      "  Okt. 2026–Heute    Werkstudent, encoway GmbH · Bremen",
-      "  Aug. 2023–Jun 2026 Ausbildung Anwendungsentwicklung, encoway GmbH · Bremen",
+      "  Okt. 2026–heute    Werkstudent, encoway GmbH · Bremen",
+      "  Aug. 2023–Juni 2026 Ausbildung Anwendungsentwicklung, encoway GmbH · Bremen",
       "  Aug.–Sep. 2022     IT-Praktikant, team neusta Unternehmensgruppe · Bremen",
       "  Sep. 2021–Aug 2023 Servicekraft, THE CAMP DE MAR Hotel & Resort",
       "  Juli–Aug. 2021     Servicekraft, ABOREA Resort",
       "",
-      "Bildung",
-      "  2026–2029          B.Sc. Wirtschaftsinformatik, Universität Bremen (laufend)",
+      "Ausbildung und Studium",
+      "  2026–2029          B.Sc. Wirtschaftsinformatik, Universität Bremen (im Studium)",
       "  2023–2026          Fachinformatiker · Anwendungsentwicklung, Schulzentrum SII Utbremen Bremen",
     ],
     skills: [
       "Technologien",
-      "  Berufserfahrung REST · Java · Spring Boot · React · SQL · Docker · Traefik",
-      "  ErasmusCompass  Next.js · Supabase · Vercel · SEO · shadcn/ui · Tailwind CSS",
-      "  ApplAI          Next.js · Tailwind CSS · shadcn/ui · Supabase · Drizzle ORM · Llama / Ollama · Docker",
+      "  Berufserfahrung REST · Java · Spring Boot · React · SQL · Docker · Traefik · GitLab",
+      "  ErasmusCompass  Next.js · Supabase · Vercel · SEO · shadcn/ui · Tailwind CSS · GitHub",
+      "  ApplAI          Next.js · Tailwind CSS · shadcn/ui · Supabase · Drizzle ORM · Llama / Ollama · Docker · GitHub",
       "",
-      "Die Technologien beziehen sich auf das jeweilige Projekt oder die Berufserfahrung.",
+      "Die Technologien sind den jeweiligen Projekten oder meiner Berufserfahrung zugeordnet.",
     ],
     contact: [`E-Mail    ${email}`, `GitHub    ${github}`, `LinkedIn  ${linkedin}`],
-    links: [`GitHub    ${github}`, `LinkedIn  ${linkedin}`, `E-Mail    ${email}`],
   },
   es: {
     launch: "Terminal",
@@ -176,30 +172,29 @@ const terminalCopy = {
     restore: "Restaurar tamaño de terminal",
     title: "adrian@os: ~",
     welcome: "Adrian Batista Beringer",
-    start: "Escribe help o haz una pregunta.",
+    start: "Escribe help para ver los comandos o haz una pregunta.",
     input: "Escribe un comando o una pregunta",
     run: "Ejecutar",
-    unknown: "Comando no encontrado. Escribe help para ver los comandos.",
+    unknown: "No reconozco ese comando. Escribe help para ver los comandos disponibles.",
     help: [
       "Comandos disponibles",
       "  whoami                 Sobre Adrian",
       "  ls projects            Ver proyectos",
       "  cat projects/applai    Detalles de ApplAI",
       "  cat projects/erasmus   Detalles de ErasmusCompass",
-      "  experience             Trabajo y formación",
+      "  experience             Experiencia y formación",
       "  skills                 Tecnologías",
       "  contact                Contacto",
-      "  links                  GitHub y LinkedIn",
-      "  clear                  Limpiar la terminal",
+      "  clear                  Borrar el contenido de la terminal",
       "",
-      "También puedes hacer una pregunta normal.",
+      "También puedes hacer una pregunta con tus propias palabras.",
     ],
     about: [
       "Adrian Batista Beringer",
-      "Desarrollador de software y estudiante de Sistemas de Información en Bremen.",
-      "En encoway trabajo en el ámbito CPQ (Configure, Price, Quote) en desarrollo de producto (funcionalidades centrales) y desarrollo de proyectos (adaptaciones para clientes).",
+      "Desarrollador de software y estudiante de Informática Empresarial en Bremen.",
+      "En encoway desarrollo funciones centrales de productos CPQ (Configure, Price, Quote) y las adapto a las necesidades de los clientes en proyectos.",
       "Fundé ErasmusCompass y desarrollo el producto.",
-      "Idiomas: español y alemán (nativo/bilingüe), catalán e inglés (competencia profesional).",
+      "Idiomas: español y alemán (nativo o bilingüe); catalán e inglés (nivel profesional).",
     ],
     projects: [
       "projects/",
@@ -210,39 +205,38 @@ const terminalCopy = {
     ],
     applai: [
       "ApplAI · proyecto en equipo",
-      "Un panel para generar, editar, guardar y organizar cartas de presentación asistidas por IA.",
-      "Tecnologías: Next.js, Tailwind CSS, shadcn/ui, Supabase, Drizzle ORM, Llama / Ollama, Docker.",
-      "Mis aportaciones: base de datos, registro, integración del modelo, flujo de cartas, componentes del panel, refactorización y documentación.",
+      "Un dashboard para crear, editar, guardar y organizar cartas de presentación con ayuda de la IA.",
+      "Tecnologías: Next.js, Tailwind CSS, shadcn/ui, Supabase, Drizzle ORM, Llama / Ollama, Docker, GitHub.",
+      "Como parte del equipo, trabajé en la base de datos, el onboarding, la integración del modelo de IA, los flujos de las cartas, los componentes del dashboard, la refactorización y la documentación de los servicios.",
     ],
     erasmus: [
       "ErasmusCompass · fundador y desarrollador",
       "Una guía por ciudades donde estudiantes descubren y comparten lugares y consejos.",
       "Se puede elegir ciudad, buscar y ordenar consejos, y leer detalles y conversaciones.",
-      "Tecnologías: Next.js, Supabase, Vercel, SEO, shadcn/ui, Tailwind CSS.",
+      "Tecnologías: Next.js, Supabase, Vercel, SEO, shadcn/ui, Tailwind CSS, GitHub.",
       "Web: https://www.erasmuscompass.com/en/about",
     ],
     experience: [
       "Experiencia",
-      "  oct. 2026–Actualidad  Estudiante trabajador, encoway GmbH · Bremen",
+      "  oct. 2026–actualidad  Desarrollador de software (estudiante), encoway GmbH · Bremen",
       "  ago. 2023–jun. 2026   Formación en desarrollo de aplicaciones, encoway GmbH · Bremen",
-      "  ago.–sept. 2022       Prácticas de informática, team neusta Unternehmensgruppe · Bremen",
+      "  ago.–sept. 2022       Becario de informática, team neusta Unternehmensgruppe · Bremen",
       "  sept. 2021–ago. 2023  Personal de servicio, THE CAMP DE MAR Hotel & Resort",
       "  jul.–ago. 2021        Personal de servicio, ABOREA Resort",
       "",
-      "Formación",
-      "  2026–2029             Grado en Sistemas de Información, Universidad de Bremen (en curso)",
-      "  2023–2026             Especialista informático · Desarrollo de aplicaciones, Schulzentrum SII Utbremen Bremen",
+      "Estudios y formación",
+      "  2026–2029             Grado en Informática Empresarial, Universidad de Bremen (en curso)",
+      "  2023–2026             Técnico especialista en desarrollo de aplicaciones, Schulzentrum SII Utbremen Bremen",
     ],
     skills: [
       "Tecnologías",
-      "  Experiencia     REST · Java · Spring Boot · React · SQL · Docker · Traefik",
-      "  ErasmusCompass  Next.js · Supabase · Vercel · SEO · shadcn/ui · Tailwind CSS",
-      "  ApplAI          Next.js · Tailwind CSS · shadcn/ui · Supabase · Drizzle ORM · Llama / Ollama · Docker",
+      "  Experiencia     REST · Java · Spring Boot · React · SQL · Docker · Traefik · GitLab",
+      "  ErasmusCompass  Next.js · Supabase · Vercel · SEO · shadcn/ui · Tailwind CSS · GitHub",
+      "  ApplAI          Next.js · Tailwind CSS · shadcn/ui · Supabase · Drizzle ORM · Llama / Ollama · Docker · GitHub",
       "",
-      "Las tecnologías corresponden al proyecto o a la experiencia laboral indicada.",
+      "Cada tecnología corresponde al proyecto indicado o a mi experiencia profesional.",
     ],
     contact: [`Correo    ${email}`, `GitHub    ${github}`, `LinkedIn  ${linkedin}`],
-    links: [`GitHub    ${github}`, `LinkedIn  ${linkedin}`, `Correo    ${email}`],
   },
 } as const;
 
@@ -258,14 +252,13 @@ function resolveTopic(raw: string): Topic | "help" | "clear" | null {
   if (/^(experience|erfahrung|experiencia|education|bildung|formacion)$/.test(q)) return "experience";
   if (/^(skills|stack|technologien|tecnologias)$/.test(q)) return "skills";
   if (/^(contact|kontakt|contacto)$/.test(q)) return "contact";
-  if (/^(links|enlaces)$/.test(q)) return "links";
   if (/applai|apply|cover.?letter|anschreiben|carta/.test(q)) return "applai";
   if (/erasmus|compass/.test(q)) return "erasmus";
   if (/project|projekt|proyect|portfolio/.test(q)) return "projects";
   if (/experien|erfahr|career|karrier|trayector|encoway|cpq|ausbildung|practica|arbeit|educat|bildung|formacion|univ|stud|bremen|neusta/.test(q)) return "experience";
   if (/skill|stack|tech|technolog|java|react|sql|docker|next|vercel|typescript|supabase|ollama|llama|drizzle|tailwind|shadcn|seo|rest|traefik|spring/.test(q)) return "skills";
   if (/contact|kontakt|email|e-mail|correo|mail|reach/.test(q)) return "contact";
-  if (/github|linkedin|link|enlace/.test(q)) return "links";
+  if (/github|linkedin|link|enlace/.test(q)) return "contact";
   if (/about|uber|sobre|who|wer|quien|adrian|lang|sprache|idioma|english|german|spanish|catalan|deutsch|espanol/.test(q)) return "about";
   return null;
 }

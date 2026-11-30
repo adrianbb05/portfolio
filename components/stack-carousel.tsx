@@ -4,13 +4,13 @@ import { useEffect, useRef, useState, type PointerEvent, type WheelEvent } from 
 import { type StackSlide } from "@/lib/content";
 
 const SPEED_PX_PER_SEC = 46;
-const RESUME_DELAY_MS = 500;
+const RESUME_DELAY_MS = 1200;
 
-function TechCardList({ slide, duplicate = false }: { slide: StackSlide; duplicate?: boolean }) {
+function TechCards({ slide, duplicate = false }: { slide: StackSlide; duplicate?: boolean }) {
   return (
     <ul className="tech-carousel-group" aria-hidden={duplicate || undefined}>
       {slide.items.map((item) => (
-        <li className="stack-tech-card" key={`${slide.id}-${duplicate ? "dup" : "main"}-${item.name}`}>
+        <li className="stack-tech-card" key={`${slide.id}-${duplicate ? "copy" : "main"}-${item.name}`}>
           <span className="mono">{item.role}</span>
           <h4>{item.name}</h4>
           <p>{item.detail}</p>
@@ -23,17 +23,35 @@ function TechCardList({ slide, duplicate = false }: { slide: StackSlide; duplica
 export function StackCarousel({ slide }: { slide: StackSlide }) {
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
-  const marqueeRef = useRef<HTMLDivElement>(null);
-  const posRef = useRef(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const positionRef = useRef(0);
   const lastWrittenRef = useRef(0);
+  const lastObservedRef = useRef(0);
   const resumeAtRef = useRef(0);
   const draggingRef = useRef(false);
+  const pointerPendingRef = useRef(false);
+  const pointerStartXRef = useRef(0);
+  const pointerStartYRef = useRef(0);
   const dragStartXRef = useRef(0);
-  const dragStartPosRef = useRef(0);
-  const lastObservedScrollRef = useRef(0);
+  const dragStartPositionRef = useRef(0);
   const [dragging, setDragging] = useState(false);
   const [inView, setInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  function loopWidth() {
+    const track = trackRef.current;
+    const group = track?.querySelector("ul");
+    if (!track || !group) return 0;
+    return group.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+  }
+
+  function normalize(value: number, width: number) {
+    return width > 0 ? ((value % width) + width) % width : 0;
+  }
+
+  function pause() {
+    resumeAtRef.current = performance.now() + RESUME_DELAY_MS;
+  }
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -44,37 +62,31 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
   }, []);
 
   useEffect(() => {
-    const node = sectionRef.current;
-    if (!node || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.05 }
-    );
-    observer.observe(node);
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.05 });
+    observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || !inView) return;
+    if (!inView || reducedMotion) return;
     const viewport = viewportRef.current;
-    const marquee = marqueeRef.current;
-    if (!viewport || !marquee) return;
-
+    if (!viewport) return;
     let frame = 0;
     let lastTime = performance.now();
 
     const step = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const elapsed = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-
-      const loopWidth = marquee.scrollWidth / 2;
-      if (loopWidth > 0 && !document.hidden && !draggingRef.current && now >= resumeAtRef.current) {
-        posRef.current = (posRef.current + SPEED_PX_PER_SEC * dt) % loopWidth;
-        viewport.scrollLeft = posRef.current;
+      const width = loopWidth();
+      if (width > 0 && !document.hidden && !draggingRef.current && now >= resumeAtRef.current) {
+        const next = normalize(positionRef.current + SPEED_PX_PER_SEC * elapsed, width);
+        viewport.scrollLeft = next;
+        positionRef.current = viewport.scrollLeft;
         lastWrittenRef.current = viewport.scrollLeft;
-        lastObservedScrollRef.current = viewport.scrollLeft;
+        lastObservedRef.current = viewport.scrollLeft;
       }
-
       frame = requestAnimationFrame(step);
     };
 
@@ -82,90 +94,74 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
     return () => cancelAnimationFrame(frame);
   }, [inView, reducedMotion]);
 
-  function normalizeScroll(raw: number, loopWidth: number) {
-    if (loopWidth <= 0) return 0;
-    return ((raw % loopWidth) + loopWidth) % loopWidth;
-  }
-
   function handleScroll() {
     if (reducedMotion) return;
     const viewport = viewportRef.current;
-    const marquee = marqueeRef.current;
-    if (!viewport || !marquee) return;
-
+    if (!viewport) return;
     const current = viewport.scrollLeft;
     if (!draggingRef.current && Math.abs(current - lastWrittenRef.current) < 1.5) return;
+    const width = loopWidth();
+    if (width <= 0) return;
 
-    const loopWidth = marquee.scrollWidth / 2;
-    if (loopWidth <= 0) return;
-
-    const delta = current - lastObservedScrollRef.current;
+    const delta = current - lastObservedRef.current;
     let next = current;
-    if (current >= loopWidth) {
-      next = normalizeScroll(current, loopWidth);
+    if (current >= width) {
+      next = normalize(current, width);
       viewport.scrollLeft = next;
     } else if (current <= 1 && delta < 0) {
-      next = loopWidth - 2;
+      next = width - 2;
       viewport.scrollLeft = next;
     }
-
-    posRef.current = next;
+    positionRef.current = next;
     lastWrittenRef.current = next;
-    lastObservedScrollRef.current = next;
-    resumeAtRef.current = performance.now() + RESUME_DELAY_MS;
-  }
-
-  function handleWheel(event: WheelEvent<HTMLDivElement>) {
-    if (reducedMotion) return;
-    const viewport = viewportRef.current;
-    const marquee = marqueeRef.current;
-    if (!viewport || !marquee) return;
-
-    if (event.shiftKey && event.deltaY !== 0 && event.deltaX === 0) {
-      event.preventDefault();
-      const loopWidth = marquee.scrollWidth / 2;
-      const next = normalizeScroll(viewport.scrollLeft + event.deltaY, loopWidth);
-      viewport.scrollLeft = next;
-      posRef.current = next;
-      lastWrittenRef.current = next;
-      lastObservedScrollRef.current = next;
-      resumeAtRef.current = performance.now() + RESUME_DELAY_MS;
-    }
+    lastObservedRef.current = next;
+    pause();
   }
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (reducedMotion || event.pointerType !== "mouse" || event.button !== 0) return;
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    draggingRef.current = true;
-    setDragging(true);
-    dragStartXRef.current = event.clientX;
-    dragStartPosRef.current = viewport.scrollLeft;
+    pointerPendingRef.current = true;
+    pointerStartXRef.current = event.clientX;
+    pointerStartYRef.current = event.clientY;
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (pointerPendingRef.current && !draggingRef.current) {
+      const horizontal = Math.abs(event.clientX - pointerStartXRef.current);
+      const vertical = Math.abs(event.clientY - pointerStartYRef.current);
+      if (horizontal > 6 && horizontal > vertical) {
+        draggingRef.current = true;
+        setDragging(true);
+        dragStartXRef.current = event.clientX;
+        dragStartPositionRef.current = viewportRef.current?.scrollLeft ?? 0;
+        pause();
+      }
+    }
     if (!draggingRef.current) return;
     const viewport = viewportRef.current;
-    const marquee = marqueeRef.current;
-    if (!viewport || !marquee) return;
-
-    const loopWidth = marquee.scrollWidth / 2;
-    const next = normalizeScroll(dragStartPosRef.current - (event.clientX - dragStartXRef.current), loopWidth);
+    if (!viewport) return;
+    const width = loopWidth();
+    if (width <= 0) return;
+    const next = normalize(dragStartPositionRef.current - (event.clientX - dragStartXRef.current), width);
     viewport.scrollLeft = next;
-    posRef.current = next;
+    positionRef.current = next;
     lastWrittenRef.current = next;
-    lastObservedScrollRef.current = next;
+    lastObservedRef.current = next;
+    pause();
   }
 
   function endDrag(event: PointerEvent<HTMLDivElement>) {
-    if (!draggingRef.current) return;
+    if (!pointerPendingRef.current) return;
+    pointerPendingRef.current = false;
+    if (draggingRef.current) pause();
     draggingRef.current = false;
     setDragging(false);
-    resumeAtRef.current = performance.now() + RESUME_DELAY_MS;
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+  }
+
+  function handleWheel(event: WheelEvent<HTMLDivElement>) {
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || (event.shiftKey && event.deltaY !== 0)) pause();
   }
 
   return (
@@ -177,11 +173,13 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
           <p>{slide.summary}</p>
         </div>
       </div>
-
       <div
         ref={viewportRef}
         className="tech-carousel-viewport"
-        data-dragging={dragging ? "true" : undefined}
+        data-dragging={dragging || undefined}
+        role="region"
+        aria-label={slide.title}
+        tabIndex={0}
         onScroll={handleScroll}
         onWheel={handleWheel}
         onPointerDown={handlePointerDown}
@@ -189,9 +187,9 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       >
-        <div ref={marqueeRef} className="tech-carousel-marquee">
-          <TechCardList slide={slide} />
-          <TechCardList slide={slide} duplicate />
+        <div ref={trackRef} className="tech-carousel-track">
+          <TechCards slide={slide} />
+          <TechCards slide={slide} duplicate />
         </div>
       </div>
     </article>

@@ -1,20 +1,30 @@
-# ADRIAN.OS implementation plan
+# Adrian Batista Beringer implementation plan
 
 Status: planning baseline · 2026-11-29. This is a build plan, not finished portfolio copy. The supplied brief stops during the Experience module, so later experience details and any unspecified modules need Adrian's input before publication.
 
 Implementation update · 2026-11-29: The portfolio now uses one continuous page per language. Internal navigation targets anchored sections; project cards jump to their case studies, and former page URLs redirect to those anchors. The shell includes a localized terminal that answers in place, a static CSS identity visual, and reduced-motion-aware reveal animations. Content remains a draft for Adrian’s review. Indexing stays disabled until publication approval. The production build and lint pass locally; browser visual QA remains outstanding.
 
+Identity update · 2026-11-30: The initial abstract hub and WebGL sculpture were superseded by the lambda logo direction below.
+
+Brand update · 2026-11-30: Adrian selected **Adrian Batista Beringer** as the public name and rejected the operating-system presentation. The header, footer, and metadata use his name; the terminal is removed from the live layout. Retain the graphite/lime palette and the engineering/product identity without OS language or controls.
+
+Logo update · 2026-11-30: Adrian chose **Adrian Batista** for the compact logo. Use the Java lambda expression lockup in the header, the lambda symbol lockup in the footer, and the lambda symbol for the small icon and static identity fallback. Keep his full name in the page copy, metadata, and copyright.
+
+Motion update · 2026-11-30: Replace the WebGL hero sculpture with a flat lambda logo that draws in once and stays static for reduced-motion visitors. Explain the mark in the hero as a path from problem to code to a product people use, localized in EN/DE/ES. Remove the extra identity visual from Technologies. Its carousels scroll automatically, pause only for horizontal scrolling or dragging, and resume after interaction; reduced-motion visitors get a stationary, manually scrollable list.
+
 Content update · 2026-11-29: Adrian supplied his birth date, 23 March 2005, for the About section. Age is calculated from that date in the browser. The Experience timeline uses the month and year dates from his approved profile; details without evidence remain omitted.
+
+Stack update · 2026-11-30: Adrian confirmed GitHub for ErasmusCompass and ApplAI and GitLab for job experience. The professional stack remains unassigned to an individual employer or role.
 
 ## 1. Product rules
 
-**Purpose.** Present Adrian Batista as a software developer and Business Information Systems student who connects engineering, business, and product thinking. The experience should feel like a coherent personal digital ecosystem while remaining useful to recruiters on desktop and mobile.
+**Purpose.** Present Adrian Batista Beringer as a software developer and Business Information Systems student who connects engineering, business, and product thinking. The portfolio should remain useful to recruiters on desktop and mobile.
 
 **Primary audiences.** Recruiters and hiring managers; engineering and product teams; potential collaborators. Their main tasks are to understand Adrian quickly, examine credible work, see his role in team projects, and contact him.
 
 **Content standard.** The [evidence ledger](content-evidence.md) is the source of truth for factual copy. Never turn a proposed component into an invented claim. Label team work, distinguish product facts from personal contributions, and omit unverified dates, metrics, technologies, results, and availability.
 
-**Experience standard.** Make core information accessible without 3D, animations, JavaScript-heavy effects, or recruiter mode. The OS visual language supports the content; it does not obscure it.
+**Experience standard.** Make core information accessible without 3D, animations, JavaScript-heavy effects, or recruiter mode. The visual identity supports the content; it does not obscure it.
 
 ## 2. Scope and page flow
 
@@ -30,13 +40,13 @@ Content update · 2026-11-29: Adrian supplied his birth date, 23 March 2005, for
 | `#stack` | See technologies in project context |
 | `#contact` | Contact Adrian through approved links |
 
-The header and internal CTAs scroll to page positions. Language switching keeps the current anchor. Former multi-page URLs redirect to the matching section so existing links remain usable. The terminal is an optional alternative for requesting information in place.
+The header and internal CTAs scroll to page positions. Language switching keeps the current anchor. Former multi-page URLs redirect to the matching section so existing links remain usable.
 
 ## 3. Architecture
 
-The repository uses Next.js 16.4.6 App Router, React 19.3, TypeScript, and Tailwind 4. Read the installed `node_modules/next/dist/docs/` guides for Next.js changes. The implementation keeps content server-rendered and limits client components to the terminal, language switcher, active section navigation, and reveal behavior.
+The repository uses Next.js 16.4.6 App Router, React 19.3, TypeScript, and Tailwind 4. Read the installed `node_modules/next/dist/docs/` guides for Next.js changes. The implementation keeps content server-rendered and limits client components to the language switcher, active section navigation, and reveal behavior.
 
-The page is composed in `app/[locale]/page.tsx`; reusable navigation, project cards, contact, terminal, and animation components live in `components/`. Locale copy and project records are in `lib/content.ts`. The old route files contain redirects only. Structured content remains the default; a database or live API is unnecessary for the current visitor experience.
+The page is composed in `app/[locale]/page.tsx`; reusable navigation, project cards, contact, identity, and animation components live in `components/`. Locale copy and project records are in `lib/content.ts`. The old route files contain redirects only. Structured content remains the default; a database or live API is unnecessary for the current visitor experience.
 
 - Keep GitHub data optional. If live activity is added, fetch server-side with caching and a static fallback; never make the home page depend on the GitHub API being available. Avoid meaningless vanity counts.
 - Do not introduce a database, auth system, analytics, or contact backend without a specific product requirement.
@@ -56,9 +66,9 @@ Use Space Grotesk for headings, Inter for body/interface, and JetBrains Mono for
 
 Create a small design prototype for the desktop and mobile home page, then use its decisions across the site. Establish a readable editorial hierarchy, restrained bento cards, and a clear primary CTA. Hover, focus, loading, and empty states should be intentional. Avoid generic neon, glass-heavy panels, and motion that competes with reading.
 
-**Signature 3D identity.** Treat the chrome/glass object as progressive enhancement. Specify its silhouette and static image first. Load React Three Fiber/Three.js only when needed, limit device pixel ratio and geometry/material cost, pause offscreen work, and provide the static image for reduced motion, mobile constraints, or WebGL failure. Mouse response must not be required to understand the page.
+**Logo motion.** Draw the lambda mark once in the hero. Keep the same mark visible without animation for reduced-motion visitors. Technology carousels pause during visitor scrolling and resume after a short delay.
 
-**Other interactions.** Section links and project cards should scroll to meaningful positions on the page. The terminal should answer documented commands directly, with the same facts available in normal page sections. Reveal and identity animations should respect reduced motion. Avoid fabricated system or availability indicators.
+**Other interactions.** Section links and project cards should scroll to meaningful positions on the page. Reveal and identity animations should respect reduced motion. Avoid fabricated availability indicators.
 
 ## 5. Delivery phases
 
@@ -84,9 +94,9 @@ Each phase ends with the stated reviewable artifact and checks. A phase can be s
 
 ### Phase 3 — Signature experience
 
-**Tasks:** refine the implemented terminal, active section navigation, and reveal animations. Consider a 3D identity or GitHub activity only if they improve the experience and meet performance and content checks. Recharts is optional and only useful for meaningful verified data.
+**Tasks:** refine active section navigation, reveal animations, and the logo motion. Consider GitHub activity only if it improves the experience and meets performance and content checks. Recharts is optional and only useful for meaningful verified data.
 
-**Deliverable:** interactive design that improves exploration without hiding core content. **Gate:** reduced-motion mode works, keyboard and touch paths are complete, and optional effects or third-party failures do not remove essential information.
+**Deliverable:** a clear design that improves exploration without hiding core content. **Gate:** reduced-motion mode works, keyboard and touch paths are complete, and optional effects or third-party failures do not remove essential information.
 
 ### Phase 4 — Localization, quality, and release
 
@@ -100,20 +110,20 @@ Each phase ends with the stated reviewable artifact and checks. A phase can be s
 | --- | --- | --- |
 | Required for v1 | Anchor navigation, LanguageSwitcher, hero, SectionHeading, ProjectCard/Grid, anchored case studies, Experience timeline, Contact, footer | Supports core audience tasks |
 | Build when used | Button, Card, Badge, Sheet, Tabs, Tooltip, Accordion, Separator, Skeleton, Avatar, Progress, Input/Textarea/Select | Avoids unused shadcn/ui boilerplate |
-| Enhanced experience | Terminal, active section navigation, reduced-motion-aware reveals, optional 3D identity | Adds product identity after core content works |
+| Enhanced experience | Active section navigation, reduced-motion-aware reveals, hero logo motion | Adds product identity after core content works |
 | Conditional | GitHubActivity, Recharts, contact form | Requires clear user value, verified content, or operational need |
 
 ## 7. Quality gates and verification
 
 - **Content:** compare each biographical, career, and project statement to the evidence ledger; validate team versus individual wording and source/asset permissions.
-- **Function:** test every locale, anchor navigation, legacy redirects, language switching that preserves the section, project links, terminal commands and window controls, and failure fallbacks.
+- **Function:** test every locale, anchor navigation, legacy redirects, language switching that preserves the section, project links, and technology carousel pause/resume behavior.
 - **Accessibility:** semantic headings and landmarks; visible focus; keyboard-operable menus and controls; sufficient contrast; useful alt text; screen-reader labels; reduced-motion handling.
-- **Performance:** server-render main content; lazy-load 3D and other heavy client code; optimize images/fonts; check mobile loading and interaction responsiveness on a production build.
+- **Performance:** server-render main content; avoid heavy client code for decorative effects; optimize images/fonts; check mobile loading and interaction responsiveness on a production build.
 - **Release:** run `npm run lint`, TypeScript validation (`npx tsc --noEmit`), and `npm run build`; fix concrete failures. Inspect a preview deployment before making it public.
 
 ## 8. Remaining work
 
 1. Review EN/DE/ES copy with Adrian and confirm any project details still missing from the evidence ledger.
-2. Complete browser QA on desktop and mobile when local preview access is available, including anchor offsets, language switching, terminal controls, and reduced motion.
+2. Complete browser QA on desktop and mobile when local preview access is available, including anchor offsets, language switching, logo motion, and reduced motion.
 3. Add release metadata and enable indexing only after content and destination approval.
-4. Consider optional 3D or live GitHub activity only after the one-page experience meets accessibility and performance goals.
+4. Consider live GitHub activity only after the one-page experience meets accessibility and performance goals.

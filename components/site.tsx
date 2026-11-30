@@ -13,9 +13,8 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className="site-header">
       <div className="site-header-inner container">
-        <a href="#top" className="wordmark" aria-label="ADRIAN.OS home">
-          <span className="logo-mark">A<span>.</span></span>
-          <span>ADRIAN<span className="accent">.</span>OS</span>
+        <a href="#top" className="wordmark" aria-label={`Adrian Batista · ${t.nav[0]}`}>
+          <Image className="lambda-header-logo" src="/brand/adrian-lambda-expression.svg" alt="" width={545} height={92} unoptimized priority />
         </a>
         <SectionNav locale={locale} />
         <div className="header-actions">
@@ -34,8 +33,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <div className="footer-brand">ADRIAN<span>.</span>OS</div>
-          <p>Adrian Batista Beringer</p>
+          <div className="footer-brand"><Image className="lambda-footer-logo" src="/brand/adrian-lambda-symbol.svg" alt="Adrian Batista" width={440} height={92} unoptimized /></div>
         </div>
         <div className="footer-links">
           <a href={`mailto:${email}`}>{t.email} <Arrow diagonal /></a>

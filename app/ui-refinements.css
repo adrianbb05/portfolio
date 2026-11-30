@@ -87,10 +87,10 @@ section[id],article[id]{scroll-margin-top:108px}
 .experience-section .timeline-content h3{font-size:26px;letter-spacing:-.04em;margin:0 0 8px}
 .experience-section .timeline-content p{font-size:16px;color:var(--muted);margin:0}
 .timeline-subroles,.earlier-roles-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
-.timeline-subroles li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.timeline-subroles li{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px}
 .timeline-subroles .mono{color:var(--accent);min-width:175px}
 .timeline-subroles strong{font:600 17px/1.4 var(--font-body),sans-serif;color:var(--foreground)}
-.timeline-content .timeline-summary{margin-top:16px;max-width:720px;color:#c5ced2;font-size:16px;line-height:1.65}
+.experience-section .timeline-content .timeline-summary{margin-top:28px;max-width:720px;color:#c5ced2;font-size:16px;line-height:1.65}
 .timeline-earlier .timeline-date{color:var(--muted)}
 .earlier-roles-list{margin-top:0;gap:8px}
 .earlier-roles-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;color:var(--muted);font-size:15px}
@@ -128,7 +128,7 @@ section[id],article[id]{scroll-margin-top:108px}
 .case-study-source{margin:22px 0 0;font-size:13px;color:var(--muted)}
 .case-study-copy .text-link{display:inline-flex;margin-top:22px}
 
-/* Tech Stack fluid marquees (one per context, interactive mouse/touch scroll with auto-resume) */
+/* Technology carousels pause during visitor scrolling and resume afterward. */
 .stack-section{padding-top:95px;padding-bottom:105px}
 .stack-contexts{display:grid;gap:48px}
 .stack-context{border-top:1px solid var(--border);padding-top:32px;min-width:0}
@@ -137,12 +137,13 @@ section[id],article[id]{scroll-margin-top:108px}
 .stack-context-copy .project-kind{margin-bottom:8px}
 .stack-context-copy h3{font-size:clamp(26px,2.8vw,34px);line-height:1.1;margin:0 0 10px;letter-spacing:-.04em}
 .stack-context-copy p{font-size:15px;line-height:1.65;color:#bfc9ce;margin:0}
-.tech-carousel-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.tech-carousel-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;cursor:grab;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
 .tech-carousel-viewport::-webkit-scrollbar{display:none}
 .tech-carousel-viewport[data-dragging="true"]{cursor:grabbing;user-select:none}
-.tech-carousel-marquee{display:flex;width:max-content}
-.tech-carousel-group{display:flex;gap:14px;padding-right:14px;list-style:none;margin:0;padding-left:0}
-.stack-tech-card{flex:none;width:300px;border:1px solid var(--border);background:var(--surface);padding:22px;display:flex;flex-direction:column;gap:8px}
+.tech-carousel-viewport:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.tech-carousel-track{display:flex;gap:14px;width:max-content}
+.tech-carousel-group{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+.stack-tech-card{flex:none;width:300px;min-width:0;border:1px solid var(--border);background:var(--surface);padding:22px;display:flex;flex-direction:column;gap:8px}
 .stack-tech-card .mono{color:var(--accent);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .stack-tech-card h4{font:600 22px/1.2 var(--font-heading),sans-serif;letter-spacing:-.035em;margin:0;color:var(--foreground)}
 .stack-tech-card p{font-size:14px;line-height:1.58;color:var(--muted);margin:0}
@@ -168,10 +169,8 @@ section[id],article[id]{scroll-margin-top:108px}
 @media(prefers-reduced-motion:no-preference){
   .hero-copy h1,.hero-copy>p{animation:hero-enter .8s both}
   .hero-copy>p{animation-delay:.1s}
-  .hero-object{animation:object-float 6s ease-in-out infinite}
 }
 @keyframes hero-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes object-float{50%{top:45%}}
 
 @media(max-width:900px){
   .one-page-section{padding-block:78px 90px}
@@ -222,13 +221,10 @@ section[id],article[id]{scroll-margin-top:108px}
   .terminal-form button{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
-  .tech-carousel-viewport{mask-image:none;-webkit-mask-image:none}
-  .tech-carousel-marquee{animation:none;width:auto}
-  .tech-carousel-group{flex-wrap:wrap;padding-right:0}
+  .tech-carousel-viewport{mask-image:none;cursor:auto}
   .tech-carousel-group[aria-hidden="true"]{display:none}
-  .stack-tech-card{width:auto;flex:1 1 240px}
   .reveal[data-reveal="true"],.reveal[data-reveal="true"]:is([data-variant="from-left"],[data-variant="from-right"],[data-variant="scale"],[data-variant="fade"]){opacity:1;transform:none;transition:none}
   .reveal[data-reveal="true"] .project-card{opacity:1;translate:none;transition:none}
-  .hero-copy h1,.hero-copy>p,.hero-object{animation:none}
+  .hero-copy h1,.hero-copy>p{animation:none}
   .project-logo{transition:none}
 }
