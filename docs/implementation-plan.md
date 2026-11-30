@@ -4,6 +4,8 @@ Status: planning baseline · 2026-11-29. This is a build plan, not finished port
 
 Implementation update · 2026-11-29: The portfolio now uses one continuous page per language. Internal navigation targets anchored sections; project cards jump to their case studies. The shell includes reduced-motion-aware reveal animations. Content remains a draft for Adrian’s review. Indexing stays disabled until publication approval. Browser visual QA remains outstanding.
 
+SEO update · 2026-11-30: The locale pages now allow indexing and include localized sharing metadata. Canonical URLs, language alternates, and sitemap entries use `SITE_URL` or Vercel's production URL when available. This prepares the code for search audits; publication and content review still require Adrian's approval.
+
 Structure update · 2026-11-30: Legacy multi-page redirect routes were removed. Each localized page is composed from section components; Technologies has separate carousel and card components. Only the three locale home routes remain.
 
 Identity update · 2026-11-30: The initial abstract hub and WebGL sculpture were superseded by the lambda logo direction below.

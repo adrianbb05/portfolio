@@ -69,11 +69,10 @@
 .brand-identity {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 38px;
+  display: grid;
+  place-items: center;
   width: min(100% - 48px, 520px);
+  height: 100%;
 }
 .brand-logo-frame {
   display: grid;
@@ -91,6 +90,8 @@
   filter: drop-shadow(0 0 18px #b6f36a3d);
 }
 .brand-concept {
+  position: absolute;
+  bottom: 8%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -104,6 +105,7 @@
     600 13px/1.4 var(--font-body),
     sans-serif;
   text-align: center;
+  width: 100%;
 }
 .brand-concept li + li::before {
   content: "→";
@@ -143,6 +145,9 @@
   .wordmark {
     font-size: 14px;
   }
+  .brand-logo-frame {
+    width: min(58%, 230px);
+  }
 }
 @media (max-width: 600px) {
   .wordmark {
@@ -160,9 +165,6 @@
   }
   .footer-brand {
     font-size: 21px;
-  }
-  .brand-identity {
-    gap: 25px;
   }
   .brand-logo-frame {
     width: min(58%, 210px);

@@ -11,6 +11,11 @@ npm run dev
 
 Open [http://localhost:3000/en](http://localhost:3000/en).
 
+Set `SITE_URL` to the public site origin (for example, `https://portfolio.example.com`)
+for canonical URLs, language alternates, and the sitemap. Vercel deployments can
+use `VERCEL_PROJECT_PRODUCTION_URL` automatically. The sitemap is empty until a
+public origin is available.
+
 ## Code quality
 
 ```bash
