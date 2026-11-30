@@ -1,4 +1,4 @@
-# Adrian Batista portfolio
+# Adrián Batista portfolio
 
 A one-page portfolio in English, German, and Spanish, built with Next.js 16. The main routes are `/en`, `/de`, and `/es`.
 

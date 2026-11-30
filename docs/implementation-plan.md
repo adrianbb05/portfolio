@@ -1,30 +1,30 @@
-# Adrian Batista Beringer implementation plan
+# Adrián Batista Beringer implementation plan
 
-Status: planning baseline · 2026-11-29. This is a build plan, not finished portfolio copy. The supplied brief stops during the Experience module, so later experience details and any unspecified modules need Adrian's input before publication.
+Status: planning baseline · 2026-11-29. This is a build plan, not finished portfolio copy. The supplied brief stops during the Experience module, so later experience details and any unspecified modules need Adrián's input before publication.
 
-Implementation update · 2026-11-29: The portfolio now uses one continuous page per language. Internal navigation targets anchored sections; project cards jump to their case studies. The shell includes reduced-motion-aware reveal animations. Content remains a draft for Adrian’s review. Indexing stays disabled until publication approval. Browser visual QA remains outstanding.
+Implementation update · 2026-11-29: The portfolio now uses one continuous page per language. Internal navigation targets anchored sections; project cards jump to their case studies. The shell includes reduced-motion-aware reveal animations. Content remains a draft for Adrián’s review. Indexing stays disabled until publication approval. Browser visual QA remains outstanding.
 
-SEO update · 2026-11-30: The locale pages now allow indexing and include localized sharing metadata. Canonical URLs, language alternates, and sitemap entries use `SITE_URL` or Vercel's production URL when available. This prepares the code for search audits; publication and content review still require Adrian's approval.
+SEO update · 2026-11-30: The locale pages now allow indexing and include localized sharing metadata. Canonical URLs, language alternates, and sitemap entries use `SITE_URL` or Vercel's production URL when available. This prepares the code for search audits; publication and content review still require Adrián's approval.
 
 Structure update · 2026-11-30: Legacy multi-page redirect routes were removed. Each localized page is composed from section components; Technologies has separate carousel and card components. Only the three locale home routes remain.
 
 Identity update · 2026-11-30: The initial abstract hub and WebGL sculpture were superseded by the lambda logo direction below.
 
-Brand update · 2026-11-30: Adrian selected **Adrian Batista Beringer** as the public name and rejected the operating-system presentation. The header, footer, and metadata use his name; the terminal is removed from the live layout. Retain the graphite/lime palette and the engineering/product identity without OS language or controls.
+Brand update · 2026-11-30: Adrián selected **Adrián Batista Beringer** as the public name and rejected the operating-system presentation. The header, footer, and metadata use his name; the terminal is removed from the live layout. Retain the graphite/lime palette and the engineering/product identity without OS language or controls.
 
-Logo update · 2026-11-30: Adrian chose **Adrian Batista** for the compact logo. Use the Java lambda expression lockup in the header, the lambda symbol lockup in the footer, and the lambda symbol for the small icon and static identity fallback. Keep his full name in the page copy, metadata, and copyright.
+Logo update · 2026-11-30: Adrián chose **Adrián Batista** for the compact logo. Use the Java lambda expression lockup in the header, the lambda symbol lockup in the footer, and the lambda symbol for the small icon and static identity fallback. Keep his full name in the page copy, metadata, and copyright.
 
 Motion update · 2026-11-30: Replace the WebGL hero sculpture with a flat lambda logo that draws in once and stays static for reduced-motion visitors. Explain the mark in the hero as a path from problem to code to a product people use, localized in EN/DE/ES. Remove the extra identity visual from Technologies. Its carousels scroll automatically, pause only for horizontal scrolling or dragging, and resume after interaction; reduced-motion visitors get a stationary, manually scrollable list.
 
-Content update · 2026-11-29: Adrian supplied his birth date, 23 March 2005, for the About section. Age is calculated from that date in the browser. The Experience timeline uses the month and year dates from his approved profile; details without evidence remain omitted.
+Content update · 2026-11-29: Adrián supplied his birth date, 23 March 2005, for the About section. Age is calculated from that date in the browser. The Experience timeline uses the month and year dates from his approved profile; details without evidence remain omitted.
 
-Stack update · 2026-11-30: Adrian confirmed GitHub for ErasmusCompass and ApplAI and GitLab for job experience. The professional stack remains unassigned to an individual employer or role.
+Stack update · 2026-11-30: Adrián confirmed GitHub for ErasmusCompass and ApplAI and GitLab for job experience. The professional stack remains unassigned to an individual employer or role.
 
 ## 1. Product rules
 
-**Purpose.** Present Adrian Batista Beringer as a software developer and Business Information Systems student who connects engineering, business, and product thinking. The portfolio should remain useful to recruiters on desktop and mobile.
+**Purpose.** Present Adrián Batista Beringer as a software developer and Business Information Systems student who connects engineering, business, and product thinking. The portfolio should remain useful to recruiters on desktop and mobile.
 
-**Primary audiences.** Recruiters and hiring managers; engineering and product teams; potential collaborators. Their main tasks are to understand Adrian quickly, examine credible work, see his role in team projects, and contact him.
+**Primary audiences.** Recruiters and hiring managers; engineering and product teams; potential collaborators. Their main tasks are to understand Adrián quickly, examine credible work, see his role in team projects, and contact him.
 
 **Content standard.** The [evidence ledger](content-evidence.md) is the source of truth for factual copy. Never turn a proposed component into an invented claim. Label team work, distinguish product facts from personal contributions, and omit unverified dates, metrics, technologies, results, and availability.
 
@@ -36,13 +36,13 @@ Stack update · 2026-11-30: Adrian confirmed GitHub for ErasmusCompass and ApplA
 
 | Anchor | Visitor task |
 | --- | --- |
-| `#top` | Understand Adrian’s identity and reach the work quickly |
+| `#top` | Understand Adrián’s identity and reach the work quickly |
 | `#about` | Read the concise profile and approved language information |
 | `#experience` | Review career and education chronology |
 | `#projects` | Compare ErasmusCompass and ApplAI |
-| `#erasmuscompass`, `#applai` | Read each project’s problem, product, Adrian’s role, and stack where known |
+| `#erasmuscompass`, `#applai` | Read each project’s problem, product, Adrián’s role, and stack where known |
 | `#stack` | See technologies in project context |
-| `#contact` | Contact Adrian through approved links |
+| `#contact` | Contact Adrián through approved links |
 
 The header and internal CTAs scroll to page positions. Language switching keeps the current anchor.
 
@@ -80,9 +80,9 @@ Each phase ends with the stated reviewable artifact and checks. A phase can be s
 
 ### Phase 0 — Evidence and product decisions
 
-**Tasks:** inspect the selected project sources; inspect ErasmusCompass flows and approved assets; request a safe ApplAI README/export or PR list to corroborate Adrian's account; clarify encoway duties by role and project, verify further project details, collect approved personal details and translation preferences. The profile PDF supplies chronology, and Adrian has approved the working-student, apprenticeship, internship, and hospitality roles, contact details, and self-reported languages. ErasmusCompass and ApplAI are the selected featured projects. Record claims and sources in the evidence ledger. Decide which facts can ship in v1.
+**Tasks:** inspect the selected project sources; inspect ErasmusCompass flows and approved assets; request a safe ApplAI README/export or PR list to corroborate Adrián's account; clarify encoway duties by role and project, verify further project details, collect approved personal details and translation preferences. The profile PDF supplies chronology, and Adrián has approved the working-student, apprenticeship, internship, and hospitality roles, contact details, and self-reported languages. ErasmusCompass and ApplAI are the selected featured projects. Record claims and sources in the evidence ledger. Decide which facts can ship in v1.
 
-**Deliverable:** approved content inventory, source links, redacted media list, and outstanding questions. **Gate:** no detailed career entry or personal contribution is published without evidence or Adrian's confirmation. ApplAI's source repository currently returns 404 without authentication, so its technical account is attributed to Adrian until it can be corroborated; do not present the 10-PR count as independently verified.
+**Deliverable:** approved content inventory, source links, redacted media list, and outstanding questions. **Gate:** no detailed career entry or personal contribution is published without evidence or Adrián's confirmation. ApplAI's source repository currently returns 404 without authentication, so its technical account is attributed to Adrián until it can be corroborated; do not present the 10-PR count as independently verified.
 
 ### Phase 1 — Foundation and visual system
 
@@ -94,7 +94,7 @@ Each phase ends with the stated reviewable artifact and checks. A phase can be s
 
 **Tasks:** build and refine the Overview, About, Experience, Projects, Stack, and Contact sections on one localized page. Keep reusable project cards, case-study blocks, timeline entries, and contact components. Render only verified records and omit unavailable details.
 
-**Deliverable:** a continuous path from introduction to project evidence and contact. **Gate:** ApplAI and ErasmusCompass have distinct cards and anchored case-study sections; each separates product facts, team context, and Adrian's verified role. Internal links target real sections, and external links resolve.
+**Deliverable:** a continuous path from introduction to project evidence and contact. **Gate:** ApplAI and ErasmusCompass have distinct cards and anchored case-study sections; each separates product facts, team context, and Adrián's verified role. Internal links target real sections, and external links resolve.
 
 ### Phase 3 — Signature experience
 
@@ -106,7 +106,7 @@ Each phase ends with the stated reviewable artifact and checks. A phase can be s
 
 **Tasks:** complete reviewed EN/DE/ES copy and metadata; add locale-aware `lang`, canonical and alternate URLs, Open Graph images, sitemap, and robots rules; check responsive layouts, accessibility, bundle weight, image loading, and form behavior if a form exists. Deploy to a preview and review real devices before production.
 
-**Deliverable:** Vercel-compatible release candidate. **Gate:** all locales have complete sections and anchor navigation; no broken redirects or unverified claims; lint, typecheck, build, accessibility review, and manual mobile/desktop journeys pass. Publish only after Adrian approves content and public destinations.
+**Deliverable:** Vercel-compatible release candidate. **Gate:** all locales have complete sections and anchor navigation; no broken redirects or unverified claims; lint, typecheck, build, accessibility review, and manual mobile/desktop journeys pass. Publish only after Adrián approves content and public destinations.
 
 ## 6. Component and feature priorities
 
@@ -127,7 +127,7 @@ Each phase ends with the stated reviewable artifact and checks. A phase can be s
 
 ## 8. Remaining work
 
-1. Review EN/DE/ES copy with Adrian and confirm any project details still missing from the evidence ledger.
+1. Review EN/DE/ES copy with Adrián and confirm any project details still missing from the evidence ledger.
 2. Complete browser QA on desktop and mobile when local preview access is available, including anchor offsets, language switching, logo motion, and reduced motion.
 3. Add release metadata and enable indexing only after content and destination approval.
 4. Consider live GitHub activity only after the one-page experience meets accessibility and performance goals.

@@ -433,11 +433,6 @@ article[id] {
   line-height: 1.65;
   margin: 0;
 }
-.case-study-source {
-  margin: 22px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
 .case-study-copy .text-link {
   display: inline-flex;
   margin-top: 22px;

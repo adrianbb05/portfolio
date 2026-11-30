@@ -32,7 +32,6 @@ export function ProjectStory({ locale, slug }: { locale: Locale; slug: string })
               <p>{content.role}</p>
             </div>
           </div>
-          <p className="case-study-source">{content.source}</p>
           {project?.url && (
             <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">
               {t.visit} <Arrow diagonal />

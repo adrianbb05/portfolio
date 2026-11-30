@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const shareImage = new URL("/opengraph-image", siteUrl ?? "http://localhost:3000").toString();
   return {
     metadataBase: siteUrl ?? new URL("http://localhost:3000"),
-    title: { default: "Adrian Batista Beringer", template: "%s | Adrian Batista Beringer" },
+    title: { default: "Adrián Batista Beringer", template: "%s | Adrián Batista Beringer" },
     description,
     alternates: siteUrl
       ? {
@@ -51,9 +51,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       : undefined,
     openGraph: {
       type: "website",
-      title: "Adrian Batista Beringer",
+      title: "Adrián Batista Beringer",
       description,
-      siteName: "Adrian Batista Beringer",
+      siteName: "Adrián Batista Beringer",
       locale: { en: "en_US", de: "de_DE", es: "es_ES" }[locale],
       alternateLocale: locales
         .filter((language) => language !== locale)
@@ -66,11 +66,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
             })[language],
         ),
       url: siteUrl ? new URL(path, siteUrl).toString() : undefined,
-      images: [{ url: shareImage, width: 1200, height: 630, alt: "Adrian Batista Beringer" }],
+      images: [{ url: shareImage, width: 1200, height: 630, alt: "Adrián Batista Beringer" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Adrian Batista Beringer",
+      title: "Adrián Batista Beringer",
       description,
       images: [shareImage],
     },

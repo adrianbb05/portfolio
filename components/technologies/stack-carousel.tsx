@@ -196,7 +196,6 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
         <div className="stack-context-copy">
           <span className="project-kind">{slide.scope}</span>
           <h3>{slide.title}</h3>
-          <p>{slide.summary}</p>
         </div>
       </div>
       <div

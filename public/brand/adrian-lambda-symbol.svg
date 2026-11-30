@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 92" role="img" aria-labelledby="title desc">
-  <title id="title">Adrian Batista lambda symbol logo</title>
-  <desc id="desc">A compact drawn lambda symbol beside Adrian Batista's name.</desc>
+  <title id="title">Adrián Batista lambda symbol logo</title>
+  <desc id="desc">A compact drawn lambda symbol beside Adrián Batista's name.</desc>
   <style>
     .lambda { fill: none; stroke: #B6F36A; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 115; animation: draw .85s ease-out both; }
     .name { font: 660 47px/1 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -.055em; animation: appear .55s .55s ease-out both; }
@@ -9,5 +9,5 @@
     @media (prefers-reduced-motion: reduce) { .lambda, .name { animation: none; } }
   </style>
   <path class="lambda" d="M22 14c11 0 15 8 19 17l22 49M38 42 20 80m43 0h10"/>
-  <text class="name" x="97" y="63" fill="#E9ECEC">Adrian Batista</text>
+  <text class="name" x="97" y="63" fill="#E9ECEC">Adrián Batista</text>
 </svg>

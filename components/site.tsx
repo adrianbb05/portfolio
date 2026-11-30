@@ -21,7 +21,7 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className="site-header">
       <div className="site-header-inner container">
-        <a href="#top" className="wordmark" aria-label={`Adrian Batista · ${t.nav[0]}`}>
+        <a href="#top" className="wordmark" aria-label={`Adrián Batista · ${t.nav[0]}`}>
           <Image
             className="lambda-header-logo"
             src="/brand/adrian-lambda-expression.svg"
@@ -55,7 +55,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <Image
               className="lambda-footer-logo"
               src="/brand/adrian-lambda-symbol.svg"
-              alt="Adrian Batista"
+              alt="Adrián Batista"
               width={440}
               height={92}
               unoptimized
@@ -74,7 +74,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </a>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Adrian Batista Beringer</span>
+          <span>© 2026 Adrián Batista Beringer</span>
         </div>
       </div>
     </footer>

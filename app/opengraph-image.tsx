@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Adrian Batista Beringer — software developer";
+export const alt = "Adrián Batista Beringer — software developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,7 +21,7 @@ export default function OpenGraphImage() {
     >
       <div style={{ color: "#B6F36A", fontSize: 96 }}>λ</div>
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-        <div style={{ fontSize: 64, fontWeight: 700 }}>Adrian Batista Beringer</div>
+        <div style={{ fontSize: 64, fontWeight: 700 }}>Adrián Batista Beringer</div>
         <div style={{ fontSize: 30, color: "#B6F36A" }}>Software developer</div>
       </div>
     </div>,

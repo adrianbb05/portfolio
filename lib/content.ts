@@ -22,7 +22,6 @@ export type StackSlide = {
   id: string;
   title: string;
   scope: string;
-  summary: string;
   items: readonly StackTechItem[];
 };
 
@@ -51,21 +50,21 @@ export const copy = {
     visit: "Visit product",
     backToTop: "Back to top",
     jobExperience: "Job experience",
-    contribution: "Adrian’s contribution",
+    contribution: "Adrián’s contribution",
     contactTitle: "Have a project in mind?",
     contactText:
       "If you’d like to talk about software, products, or working together, send me an email.",
-    email: "Email Adrian",
+    email: "Email Adrián",
     linkedin: "LinkedIn",
     github: "GitHub",
     heroEyebrow: "SOFTWARE DEVELOPER · BUSINESS INFORMATION SYSTEMS STUDENT",
     heroLine1: "Think beyond code.",
     heroLine2: "Build what matters.",
     heroText:
-      "I’m Adrian Batista Beringer. I develop product software at encoway, study Business Information Systems in Bremen, and founded ErasmusCompass.",
+      "I’m Adrián Batista Beringer. I develop product software at encoway, study Business Information Systems in Bremen, and founded ErasmusCompass.",
     independent: "Independent product",
     team: "Team project",
-    aboutTitle: "About Adrian.",
+    aboutTitle: "About Adrián.",
     aboutBody:
       "I’m a software developer studying Business Information Systems in Bremen. I’m also interested in building products of my own.",
     aboutSecondary:
@@ -103,8 +102,6 @@ export const copy = {
         id: "experience",
         title: "Job experience",
         scope: "Professional practice",
-        summary:
-          "Backend, frontend, database, and infrastructure technologies from my professional experience. They are not assigned to a single employer.",
         items: [
           {
             name: "Java",
@@ -152,8 +149,6 @@ export const copy = {
         id: "erasmuscompass",
         title: "ErasmusCompass",
         scope: "Independent product",
-        summary:
-          "End-to-end web stack powering a searchable, city-by-city student guide with accounts, saved tips, discussions, and private checklists.",
         items: [
           {
             name: "Next.js",
@@ -193,8 +188,6 @@ export const copy = {
         id: "applai",
         title: "ApplAI",
         scope: "Team project",
-        summary:
-          "Full-stack AI application dashboard built in a team to generate, edit, save, filter, and organize cover letters with a local LLM.",
         items: [
           {
             name: "Next.js",
@@ -247,7 +240,6 @@ export const copy = {
     erasmusSolution:
       "Visitors can choose a city, search and sort tips, and read details and discussions. According to the site, account holders can save, like, discuss, and share tips, and keep a private checklist.",
     erasmusRole: "I founded and develop ErasmusCompass.",
-    erasmusSource: "Source for product features: ErasmusCompass About page.",
     applaiTitle: "ApplAI",
     applaiShort: "A team-built dashboard for creating and organizing AI-assisted cover letters.",
     applaiProblem:
@@ -256,11 +248,10 @@ export const copy = {
       "The dashboard includes onboarding, profile management, and AI-assisted cover-letter creation and editing. Users can also save, filter, and delete their letters.",
     applaiRole:
       "As part of the ApplAI team, I worked on database setup, onboarding, LLM integration, and cover-letter workflows. I also contributed dashboard components, refactoring, and service documentation.",
-    applaiSource: "Project details provided by Adrian.",
     problem: "The need",
     solution: "The product",
     metadataDescription:
-      "Software developer and Business Information Systems student. Projects, experience, and product thinking by Adrian Batista Beringer.",
+      "Software developer and Business Information Systems student. Projects, experience, and product thinking by Adrián Batista Beringer.",
   },
   de: {
     nav: ["Start", "Über mich", "Erfahrung", "Projekte", "Technologien", "Kontakt"],
@@ -273,21 +264,21 @@ export const copy = {
     visit: "Produkt besuchen",
     backToTop: "Nach oben",
     jobExperience: "Berufserfahrung",
-    contribution: "Adrians Beitrag",
+    contribution: "Adriáns Beitrag",
     contactTitle: "Eine Idee, die sich lohnt?",
     contactText:
       "Für Gespräche über Software, Produkte oder Zusammenarbeit erreichst du mich per E-Mail.",
-    email: "Adrian schreiben",
+    email: "Adrián schreiben",
     linkedin: "LinkedIn",
     github: "GitHub",
     heroEyebrow: "SOFTWAREENTWICKLER · WIRTSCHAFTSINFORMATIK-STUDENT",
     heroLine1: "Über Code hinausdenken.",
     heroLine2: "Entwickeln, was zählt.",
     heroText:
-      "Ich bin Adrian Batista Beringer – ich entwickle Produktsoftware bei encoway in Bremen, studiere Wirtschaftsinformatik und habe ErasmusCompass gegründet.",
+      "Ich bin Adrián Batista Beringer – ich entwickle Produktsoftware bei encoway in Bremen, studiere Wirtschaftsinformatik und habe ErasmusCompass gegründet.",
     independent: "Eigenständiges Produkt",
     team: "Teamprojekt",
-    aboutTitle: "Über Adrian.",
+    aboutTitle: "Über Adrián.",
     aboutBody:
       "Ich bin Softwareentwickler und studiere Wirtschaftsinformatik in Bremen. Dabei denke ich gern auch unternehmerisch.",
     aboutSecondary:
@@ -325,8 +316,6 @@ export const copy = {
         id: "experience",
         title: "Berufserfahrung",
         scope: "Berufliche Praxis",
-        summary:
-          "Backend-, Frontend-, Datenbank- und Infrastrukturtechnologien aus meiner Berufserfahrung. Sie sind keinem einzelnen Arbeitgeber zugeordnet.",
         items: [
           {
             name: "Java",
@@ -374,8 +363,6 @@ export const copy = {
         id: "erasmuscompass",
         title: "ErasmusCompass",
         scope: "Eigenständiges Produkt",
-        summary:
-          "Web-Stack für einen durchsuchbaren Stadtführer mit Nutzerkonten, gespeicherten Tipps, Diskussionen und einer privaten Checkliste.",
         items: [
           {
             name: "Next.js",
@@ -419,8 +406,6 @@ export const copy = {
         id: "applai",
         title: "ApplAI",
         scope: "Teamprojekt",
-        summary:
-          "Im Team entwickeltes KI-Dashboard zum Erstellen, Bearbeiten, Speichern, Filtern und Organisieren von Anschreiben mit lokalem LLM.",
         items: [
           {
             name: "Next.js",
@@ -473,7 +458,6 @@ export const copy = {
     erasmusSolution:
       "Besucher können eine Stadt auswählen, Tipps suchen und sortieren sowie Details und Diskussionen lesen. Laut Website können Nutzer mit einem Konto Tipps speichern, liken, diskutieren und teilen sowie eine private Checkliste führen.",
     erasmusRole: "Ich habe ErasmusCompass gegründet und entwickle das Produkt.",
-    erasmusSource: "Quelle für die Produktfunktionen: Über-uns-Seite von ErasmusCompass.",
     applaiTitle: "ApplAI",
     applaiShort:
       "Ein im Team entwickeltes Dashboard zum Erstellen und Organisieren KI-gestützter Anschreiben.",
@@ -483,11 +467,10 @@ export const copy = {
       "Das Dashboard umfasst Onboarding, Profilverwaltung und KI-gestützte Erstellung und Bearbeitung von Anschreiben. Nutzer können ihre Anschreiben außerdem speichern, filtern und löschen.",
     applaiRole:
       "Im ApplAI-Team habe ich am Datenbank-Setup, am Onboarding, an der LLM-Integration und an den Abläufen rund um Anschreiben mitgearbeitet. Dazu kamen Dashboard-Komponenten, Refactoring und die Dokumentation der Services.",
-    applaiSource: "Projektinformationen von Adrian.",
     problem: "Die Ausgangslage",
     solution: "Das Produkt",
     metadataDescription:
-      "Softwareentwickler und Wirtschaftsinformatik-Student. Projekte, Erfahrung und Produktdenken von Adrian Batista Beringer.",
+      "Softwareentwickler und Wirtschaftsinformatik-Student. Projekte, Erfahrung und Produktdenken von Adrián Batista Beringer.",
   },
   es: {
     nav: ["Inicio", "Sobre mí", "Experiencia", "Proyectos", "Tecnologías", "Contacto"],
@@ -504,17 +487,17 @@ export const copy = {
     contactTitle: "¿Tienes un proyecto en mente?",
     contactText:
       "Si quieres hablar de software, productos o una posible colaboración, escríbeme por correo.",
-    email: "Escribir a Adrian",
+    email: "Escribir a Adrián",
     linkedin: "LinkedIn",
     github: "GitHub",
-    heroEyebrow: "DESARROLLADOR DE SOFTWARE · ESTUDIANTE DE INFORMÁTICA DE GESTIÓN",
+    heroEyebrow: "DESARROLLADOR DE SOFTWARE · ESTUDIANTE DE INFORMÁTICA EMPRESARIAL",
     heroLine1: "Piensa más allá del código.",
     heroLine2: "Crea lo que importa.",
     heroText:
-      "Soy Adrian Batista Beringer. Desarrollo software de producto en encoway, estudio Informática Empresarial en Bremen y fundé ErasmusCompass.",
+      "Soy Adrián Batista Beringer. Desarrollo software de producto en encoway, estudio Informática Empresarial en Bremen y fundé ErasmusCompass.",
     independent: "Producto independiente",
     team: "Proyecto en equipo",
-    aboutTitle: "Sobre Adrian.",
+    aboutTitle: "Sobre Adrián.",
     aboutBody:
       "Soy desarrollador de software y estudio Informática Empresarial en Bremen. También me interesa crear productos propios.",
     aboutSecondary:
@@ -552,8 +535,6 @@ export const copy = {
         id: "experience",
         title: "Experiencia laboral",
         scope: "Práctica profesional",
-        summary:
-          "Tecnologías de backend, frontend, bases de datos e infraestructura utilizadas en mi trabajo, sin atribuirlas a una empresa concreta.",
         items: [
           {
             name: "Java",
@@ -601,8 +582,6 @@ export const copy = {
         id: "erasmuscompass",
         title: "ErasmusCompass",
         scope: "Producto independiente",
-        summary:
-          "Tecnologías de una guía por ciudades con cuentas, consejos guardados, conversaciones y una lista de tareas privada.",
         items: [
           {
             name: "Next.js",
@@ -646,8 +625,6 @@ export const copy = {
         id: "applai",
         title: "ApplAI",
         scope: "Proyecto en equipo",
-        summary:
-          "Dashboard desarrollado en equipo para crear, editar, guardar, filtrar y organizar cartas de presentación con ayuda de un modelo de IA local.",
         items: [
           {
             name: "Next.js",
@@ -701,7 +678,6 @@ export const copy = {
     erasmusSolution:
       "Los visitantes pueden elegir una ciudad, buscar y ordenar consejos, y leer sus detalles y conversaciones. Según el sitio, quienes tienen una cuenta pueden guardar consejos, darles «me gusta», comentarlos y compartirlos, además de llevar una lista de tareas privada.",
     erasmusRole: "Fundé y desarrollo ErasmusCompass.",
-    erasmusSource: "Fuente de las funciones del producto: página «Acerca de» de ErasmusCompass.",
     applaiTitle: "ApplAI",
     applaiShort:
       "Un dashboard creado en equipo para redactar y organizar cartas de presentación con ayuda de la IA.",
@@ -711,11 +687,10 @@ export const copy = {
       "El dashboard incluye onboarding, gestión del perfil y creación y edición de cartas con ayuda de la IA. También permite guardarlas, filtrarlas y eliminarlas.",
     applaiRole:
       "Como parte del equipo de ApplAI, trabajé en la base de datos, el onboarding, la integración del modelo de IA y los flujos de las cartas. También contribuí a los componentes del dashboard, la refactorización y la documentación de los servicios.",
-    applaiSource: "Información del proyecto proporcionada por Adrian.",
     problem: "La necesidad",
     solution: "El producto",
     metadataDescription:
-      "Adrian Batista Beringer: desarrollador de software y estudiante de Informática Empresarial. Conoce mis proyectos y experiencia.",
+      "Adrián Batista Beringer: desarrollador de software y estudiante de Informática Empresarial. Conoce mis proyectos y experiencia.",
   },
 } as const;
 
@@ -757,7 +732,6 @@ export function projectContent(locale: Locale, slug: string) {
         problem: t.erasmusProblem,
         solution: t.erasmusSolution,
         role: t.erasmusRole,
-        source: t.erasmusSource,
       }
     : {
         title: t.applaiTitle,
@@ -765,6 +739,5 @@ export function projectContent(locale: Locale, slug: string) {
         problem: t.applaiProblem,
         solution: t.applaiSolution,
         role: t.applaiRole,
-        source: t.applaiSource,
       };
 }

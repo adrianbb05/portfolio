@@ -25,5 +25,5 @@ Use [the implementation plan](../../docs/implementation-plan.md) for scope, phas
 - Start with typed, structured content files. Add an API, database, or live GitHub dependency only when a feature needs it and a fallback is defined.
 - Apply the supplied graphite, lime, and typography tokens consistently. Favor legibility, keyboard support, and clear navigation over visual effects.
 - Use `en`, `de`, and `es` locale routes. Translate navigation, UI, metadata, and published case studies together; do not silently mix languages or publish machine-generated personal claims without review.
-- For each project, label its project type and cite the source of its product facts. State Adrian's role only when verified. A 404, inaccessible repository, or unavailable website is an unknown, not a basis for invention.
+- For each project, label its project type and cite the source of its product facts. State Adrián's role only when verified. A 404, inaccessible repository, or unavailable website is an unknown, not a basis for invention.
 - Scope work to the user's prompt. The plan is a roadmap, not blanket authorization to implement every phase or publish the site.
