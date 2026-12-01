@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent, type WheelEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type TouchEvent, type WheelEvent } from "react";
 import { type StackSlide } from "@/lib/content";
 import { TechCards } from "@/components/technologies/tech-cards";
 
@@ -12,13 +12,15 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const positionRef = useRef(0);
-  const lastWrittenRef = useRef(0);
   const lastObservedRef = useRef(0);
   const resumeAtRef = useRef(0);
   const draggingRef = useRef(false);
   const pointerPendingRef = useRef(false);
   const pointerStartXRef = useRef(0);
   const pointerStartYRef = useRef(0);
+  const touchStartXRef = useRef(0);
+  const touchStartYRef = useRef(0);
+  const touchScrollingRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartPositionRef = useRef(0);
   const [dragging, setDragging] = useState(false);
@@ -42,7 +44,6 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
 
   function recordPosition(position: number) {
     positionRef.current = position;
-    lastWrittenRef.current = position;
     lastObservedRef.current = position;
   }
 
@@ -87,8 +88,10 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
       const width = getLoopWidth();
       if (width > 0 && !document.hidden && !draggingRef.current && now >= resumeAtRef.current) {
         const next = wrapPosition(positionRef.current + SPEED_PX_PER_SEC * elapsed, width);
+        // Keep the fractional position: mobile browsers may round scrollLeft to whole pixels.
+        positionRef.current = next;
         viewport.scrollLeft = next;
-        recordPosition(viewport.scrollLeft);
+        lastObservedRef.current = viewport.scrollLeft;
       }
       frame = requestAnimationFrame(step);
     };
@@ -106,7 +109,8 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
       return;
     }
     const current = viewport.scrollLeft;
-    if (!draggingRef.current && Math.abs(current - lastWrittenRef.current) < 1.5) {
+    // Programmatic scroll events should not restart the interaction pause.
+    if (!draggingRef.current && performance.now() >= resumeAtRef.current) {
       return;
     }
     const width = getLoopWidth();
@@ -184,6 +188,32 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
     }
   }
 
+  function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
+    touchStartXRef.current = event.touches[0]?.clientX ?? 0;
+    touchStartYRef.current = event.touches[0]?.clientY ?? 0;
+    touchScrollingRef.current = false;
+  }
+
+  function handleTouchMove(event: TouchEvent<HTMLDivElement>) {
+    const touch = event.touches[0];
+    if (!touch) {
+      return;
+    }
+    const horizontal = Math.abs(touch.clientX - touchStartXRef.current);
+    const vertical = Math.abs(touch.clientY - touchStartYRef.current);
+    if (horizontal > 6 && horizontal > vertical) {
+      touchScrollingRef.current = true;
+      pause();
+    }
+  }
+
+  function handleTouchEnd() {
+    if (touchScrollingRef.current) {
+      pause();
+    }
+    touchScrollingRef.current = false;
+  }
+
   function handleWheel(event: WheelEvent<HTMLDivElement>) {
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || (event.shiftKey && event.deltaY !== 0)) {
       pause();
@@ -207,6 +237,15 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
         tabIndex={0}
         onScroll={handleScroll}
         onWheel={handleWheel}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+        onKeyDown={(event) => {
+          if (["ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"].includes(event.key)) {
+            pause();
+          }
+        }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
