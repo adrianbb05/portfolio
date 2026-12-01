@@ -228,6 +228,13 @@ p {
   font-weight: 600;
   max-width: 100%;
 }
+.hero h1 .hero-name {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--foreground);
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.25;
+}
 .hero h1 em {
   font-style: normal;
   color: var(--accent);

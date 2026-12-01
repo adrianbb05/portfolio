@@ -8,6 +8,7 @@ export function Hero({ locale }: { locale: Locale }) {
       <div className="hero-copy">
         <p className="hero-role">{t.heroEyebrow}</p>
         <h1>
+          <span className="hero-name">Adrián Batista Beringer</span>
           <span>{t.heroLine1}</span>
           <br />
           <em>{t.heroLine2}</em>

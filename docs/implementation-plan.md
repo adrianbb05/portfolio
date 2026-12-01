@@ -6,6 +6,8 @@ Implementation update · 2026-11-29: The portfolio now uses one continuous page 
 
 SEO update · 2026-11-30: The locale pages now allow indexing and include localized sharing metadata. Canonical URLs, language alternates, and sitemap entries use `SITE_URL` or Vercel's production URL when available. This prepares the code for search audits; publication and content review still require Adrián's approval.
 
+Name-search update · 2026-12-01: The locale homepages use Adrián's full name in the visible primary heading and localized page titles. The root URL permanently redirects to `/en`; person structured data lists the approved short name, unaccented search variants, GitHub, and LinkedIn. The sitemap includes an English `x-default` alternate. Configure the final public domain and verify indexing through Search Console after deployment.
+
 Structure update · 2026-11-30: Legacy multi-page redirect routes were removed. Each localized page is composed from section components; Technologies has separate carousel and card components. Only the three locale home routes remain.
 
 Identity update · 2026-11-30: The initial abstract hub and WebGL sculpture were superseded by the lambda logo direction below.
