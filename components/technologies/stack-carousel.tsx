@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent, type TouchEvent, type WheelEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+  type TouchEvent,
+  type WheelEvent,
+} from "react";
 import { type StackSlide } from "@/lib/content";
 import { TechCards } from "@/components/technologies/tech-cards";
 
@@ -11,8 +18,10 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const loopWidthRef = useRef(0);
   const positionRef = useRef(0);
   const lastObservedRef = useRef(0);
+  const autoplayRef = useRef(false);
   const resumeAtRef = useRef(0);
   const draggingRef = useRef(false);
   const pointerPendingRef = useRef(false);
@@ -27,17 +36,6 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
   const [inView, setInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  function getLoopWidth() {
-    const track = trackRef.current;
-    const group = track?.querySelector("ul");
-    if (!track || !group) {
-      return 0;
-    }
-    return (
-      group.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0)
-    );
-  }
-
   function wrapPosition(value: number, width: number) {
     return width > 0 ? ((value % width) + width) % width : 0;
   }
@@ -48,8 +46,36 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
   }
 
   function pause() {
+    if (autoplayRef.current) {
+      const viewport = viewportRef.current;
+      const track = trackRef.current;
+      if (viewport && track) {
+        viewport.scrollLeft = positionRef.current;
+        track.style.transform = "";
+        track.style.willChange = "";
+        lastObservedRef.current = viewport.scrollLeft;
+      }
+      autoplayRef.current = false;
+    }
     resumeAtRef.current = performance.now() + RESUME_DELAY_MS;
   }
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const group = track?.querySelector("ul");
+    if (!track || !group) {
+      return;
+    }
+    const measure = () => {
+      loopWidthRef.current =
+        group.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+      positionRef.current = wrapPosition(positionRef.current, loopWidthRef.current);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(group);
+    measure();
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -73,6 +99,9 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
 
   useEffect(() => {
     if (!inView || reducedMotion) {
+      if (reducedMotion) {
+        pause();
+      }
       return;
     }
     const viewport = viewportRef.current;
@@ -85,13 +114,18 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
     const step = (now: number) => {
       const elapsed = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-      const width = getLoopWidth();
+      const width = loopWidthRef.current;
       if (width > 0 && !document.hidden && !draggingRef.current && now >= resumeAtRef.current) {
+        if (!autoplayRef.current) {
+          positionRef.current = wrapPosition(viewport.scrollLeft, width);
+          trackRef.current!.style.willChange = "transform";
+          trackRef.current!.style.transform = `translate3d(${-positionRef.current}px, 0, 0)`;
+          viewport.scrollLeft = 0;
+          autoplayRef.current = true;
+        }
         const next = wrapPosition(positionRef.current + SPEED_PX_PER_SEC * elapsed, width);
-        // Keep the fractional position: mobile browsers may round scrollLeft to whole pixels.
         positionRef.current = next;
-        viewport.scrollLeft = next;
-        lastObservedRef.current = viewport.scrollLeft;
+        trackRef.current!.style.transform = `translate3d(${-next}px, 0, 0)`;
       }
       frame = requestAnimationFrame(step);
     };
@@ -110,10 +144,10 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
     }
     const current = viewport.scrollLeft;
     // Programmatic scroll events should not restart the interaction pause.
-    if (!draggingRef.current && performance.now() >= resumeAtRef.current) {
+    if (autoplayRef.current || (!draggingRef.current && performance.now() >= resumeAtRef.current)) {
       return;
     }
-    const width = getLoopWidth();
+    const width = loopWidthRef.current;
     if (width <= 0) {
       return;
     }
@@ -146,11 +180,11 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
       const horizontal = Math.abs(event.clientX - pointerStartXRef.current);
       const vertical = Math.abs(event.clientY - pointerStartYRef.current);
       if (horizontal > 6 && horizontal > vertical) {
+        pause();
         draggingRef.current = true;
         setDragging(true);
         dragStartXRef.current = event.clientX;
         dragStartPositionRef.current = viewportRef.current?.scrollLeft ?? 0;
-        pause();
       }
     }
     if (!draggingRef.current) {
@@ -160,7 +194,7 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
     if (!viewport) {
       return;
     }
-    const width = getLoopWidth();
+    const width = loopWidthRef.current;
     if (width <= 0) {
       return;
     }
@@ -242,7 +276,9 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
         onKeyDown={(event) => {
-          if (["ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"].includes(event.key)) {
+          if (
+            ["ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"].includes(event.key)
+          ) {
             pause();
           }
         }}
