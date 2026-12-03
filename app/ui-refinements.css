@@ -130,6 +130,17 @@
 }
 
 /* One-page portfolio flow */
+@media (max-width: 1400px) {
+  .site-header-inner {
+    gap: 20px;
+  }
+  .desktop-nav {
+    gap: 14px;
+  }
+  .header-contact {
+    display: none;
+  }
+}
 html {
   scroll-padding-top: 108px;
 }
@@ -443,6 +454,95 @@ article[id] {
   padding-top: 95px;
   padding-bottom: 105px;
 }
+
+/* Public GitHub activity */
+.github-section {
+  padding-block: 95px 105px;
+}
+.github-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.github-heading .text-link {
+  flex: none;
+  margin-bottom: 48px;
+}
+.github-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.github-scope {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 46px;
+}
+.github-stat {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.github-stat strong {
+  font:
+    600 clamp(32px, 4vw, 52px)/1 var(--font-heading),
+    sans-serif;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+}
+.github-stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.github-commits h3 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin-bottom: 20px;
+}
+.github-commits ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+.github-commits li {
+  border-bottom: 1px solid var(--border);
+}
+.github-commits li a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 4px;
+}
+.github-commits li a:hover .github-commit-message,
+.github-commits li a:focus-visible .github-commit-message {
+  color: var(--accent);
+}
+.github-commit-message {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.github-commit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: var(--muted);
+  font:
+    11px/1.5 var(--font-mono),
+    monospace;
+}
+.github-commit-meta span:first-child {
+  overflow-wrap: anywhere;
+}
+.github-notice {
+  color: var(--muted);
+}
 .stack-contexts {
   display: grid;
   gap: 48px;
@@ -695,6 +795,32 @@ article[id] {
   }
   .stack-section {
     padding-block: 64px 74px;
+  }
+  .github-section {
+    padding-block: 64px 74px;
+  }
+  .github-heading {
+    display: block;
+  }
+  .github-heading .text-link {
+    display: inline-flex;
+    margin: -10px 0 34px;
+  }
+  .github-stats {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .github-scope {
+    margin-bottom: 36px;
+  }
+  .github-stat {
+    padding: 16px 10px;
+  }
+  .github-stat strong {
+    font-size: 31px;
+  }
+  .github-stat span {
+    font-size: 11px;
   }
   .stack-contexts {
     gap: 36px;

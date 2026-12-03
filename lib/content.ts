@@ -40,7 +40,7 @@ export const projects: Project[] = [
 
 export const copy = {
   en: {
-    nav: ["Overview", "About", "Experience", "Projects", "Tech Stack", "Contact"],
+    nav: ["Overview", "About", "Experience", "Projects", "Tech Stack", "GitHub", "Contact"],
     navLabel: "Main navigation",
     skip: "Skip to content",
     menu: "Menu",
@@ -254,7 +254,7 @@ export const copy = {
       "Software developer and Business Information Systems student. Projects, experience, and product thinking by Adrián Batista Beringer.",
   },
   de: {
-    nav: ["Start", "Über mich", "Erfahrung", "Projekte", "Technologien", "Kontakt"],
+    nav: ["Start", "Über mich", "Erfahrung", "Projekte", "Technologien", "GitHub", "Kontakt"],
     navLabel: "Hauptnavigation",
     skip: "Zum Inhalt springen",
     menu: "Menü",
@@ -473,7 +473,7 @@ export const copy = {
       "Softwareentwickler und Wirtschaftsinformatik-Student. Projekte, Erfahrung und Produktdenken von Adrián Batista Beringer.",
   },
   es: {
-    nav: ["Inicio", "Sobre mí", "Experiencia", "Proyectos", "Tecnologías", "Contacto"],
+    nav: ["Inicio", "Sobre mí", "Experiencia", "Proyectos", "Tecnologías", "GitHub", "Contacto"],
     navLabel: "Navegación principal",
     skip: "Saltar al contenido",
     menu: "Menú",
@@ -694,7 +694,15 @@ export const copy = {
   },
 } as const;
 
-export const sectionIds = ["top", "about", "experience", "projects", "stack", "contact"] as const;
+export const sectionIds = [
+  "top",
+  "about",
+  "experience",
+  "projects",
+  "stack",
+  "github",
+  "contact",
+] as const;
 export const experienceDates = {
   en: [
     "Oct 2026",

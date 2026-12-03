@@ -10,6 +10,10 @@ Name-search update · 2026-12-01: The locale homepages use Adrián's full name i
 
 Structure update · 2026-11-30: Legacy multi-page redirect routes were removed. Each localized page is composed from section components; Technologies has separate carousel and card components. Only the three locale home routes remain.
 
+GitHub update · 2026-12-03: Add a localized GitHub section after Technologies with public profile counts and five recent public authored commits. Fetch server-side with hourly revalidation and show a direct profile link when GitHub is unavailable. The counts are a snapshot of GitHub's public API, not a measure of total professional work.
+
+GitHub history update · 2026-12-03: Show searchable public authored commit count, created pull request count, and merged pull requests authored by Adrián. These GitHub search totals have no date filter; commit search covers default branches only. Public access, search indexing, and query completeness also limit the totals. Omit a total when GitHub reports incomplete results or an error. Do not equate merged PRs with every merge commit or with PRs merged by Adrián as a maintainer.
+
 Identity update · 2026-11-30: The initial abstract hub and WebGL sculpture were superseded by the lambda logo direction below.
 
 Brand update · 2026-11-30: Adrián selected **Adrián Batista Beringer** as the public name and rejected the operating-system presentation. The header, footer, and metadata use his name; the terminal is removed from the live layout. Retain the graphite/lime palette and the engineering/product identity without OS language or controls.
@@ -44,6 +48,7 @@ Stack update · 2026-11-30: Adrián confirmed GitHub for ErasmusCompass and Appl
 | `#projects` | Compare ErasmusCompass and ApplAI |
 | `#erasmuscompass`, `#applai` | Read each project’s problem, product, Adrián’s role, and stack where known |
 | `#stack` | See technologies in project context |
+| `#github` | Inspect recent public commits and profile counts |
 | `#contact` | Contact Adrián through approved links |
 
 The header and internal CTAs scroll to page positions. Language switching keeps the current anchor.
@@ -132,4 +137,4 @@ Each phase ends with the stated reviewable artifact and checks. A phase can be s
 1. Review EN/DE/ES copy with Adrián and confirm any project details still missing from the evidence ledger.
 2. Complete browser QA on desktop and mobile when local preview access is available, including anchor offsets, language switching, logo motion, and reduced motion.
 3. Add release metadata and enable indexing only after content and destination approval.
-4. Consider live GitHub activity only after the one-page experience meets accessibility and performance goals.
+4. Verify the GitHub section against a live API response in preview, including its unavailable state and mobile layout.

@@ -2,6 +2,10 @@
 
 Last checked: 2026-11-30. This ledger separates public facts from the unanswered questions needed for portfolio copy. Recheck live sources before publication because sites and repositories change.
 
+Dynamic GitHub section · 2026-12-03: The portfolio fetches `adrianbb05` public repository, follower, and following counts from GitHub's user API and up to five public commits matched by GitHub commit search. These are live snapshots, not fixed claims or evidence of total professional activity. Private work and GitLab work are outside this feed. The UI omits unavailable counts and links to the public profile if the API fails.
+
+Additional GitHub counts · 2026-12-03: Public authored commits use the total from the same commit search as the recent list, which searches default branches only. Created pull requests use `is:pull-request author:adrianbb05`; merged PRs use `is:pull-request is:merged author:adrianbb05`. All have no date filter but only represent searchable public GitHub history. The search API can return incomplete results, and private, deleted, or unindexed work is outside these totals. A merged PR count describes Adrián-authored PRs that were merged, not all merge operations he performed.
+
 ## Verified from Adrián's brief
 
 | Claim | Evidence | Use |

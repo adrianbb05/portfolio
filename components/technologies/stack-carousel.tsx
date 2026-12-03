@@ -105,33 +105,41 @@ export function StackCarousel({ slide }: { slide: StackSlide }) {
       return;
     }
     const viewport = viewportRef.current;
-    if (!viewport) {
+    const track = trackRef.current;
+    if (!viewport || !track) {
       return;
     }
     let frame = 0;
+    let disposed = false;
     let lastTime = performance.now();
 
     const step = (now: number) => {
+      if (disposed || viewportRef.current !== viewport || trackRef.current !== track) {
+        return;
+      }
       const elapsed = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       const width = loopWidthRef.current;
       if (width > 0 && !document.hidden && !draggingRef.current && now >= resumeAtRef.current) {
         if (!autoplayRef.current) {
           positionRef.current = wrapPosition(viewport.scrollLeft, width);
-          trackRef.current!.style.willChange = "transform";
-          trackRef.current!.style.transform = `translate3d(${-positionRef.current}px, 0, 0)`;
+          track.style.willChange = "transform";
+          track.style.transform = `translate3d(${-positionRef.current}px, 0, 0)`;
           viewport.scrollLeft = 0;
           autoplayRef.current = true;
         }
         const next = wrapPosition(positionRef.current + SPEED_PX_PER_SEC * elapsed, width);
         positionRef.current = next;
-        trackRef.current!.style.transform = `translate3d(${-next}px, 0, 0)`;
+        track.style.transform = `translate3d(${-next}px, 0, 0)`;
       }
       frame = requestAnimationFrame(step);
     };
 
     frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(frame);
+    };
   }, [inView, reducedMotion]);
 
   function handleScroll() {
