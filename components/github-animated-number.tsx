@@ -30,7 +30,7 @@ export function GitHubAnimatedNumber({ value, locale }: { value: number; locale:
           if (disposed || !node.isConnected) {
             return;
           }
-          const progress = Math.min((now - start) / 850, 1);
+          const progress = Math.min((now - start) / 1500, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
           node.textContent = Math.round(value * eased).toLocaleString(locale);
           if (progress < 1) {

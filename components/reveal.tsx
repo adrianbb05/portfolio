@@ -30,16 +30,19 @@ export function Reveal({
     }
     const bounds = node.getBoundingClientRect();
     const initiallyVisible = bounds.bottom > 0 && bounds.top < window.innerHeight - 35;
-    if (initiallyVisible) {
-      return;
-    }
+    node.dataset.direction = bounds.bottom <= 0 ? "up" : "down";
+    node.dataset.visible = initiallyVisible ? "true" : "false";
     node.dataset.reveal = "true";
-    node.dataset.visible = "false";
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           node.dataset.visible = "true";
-          observer.disconnect();
+        } else {
+          node.dataset.direction =
+            entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight - 35)
+              ? "down"
+              : "up";
+          node.dataset.visible = "false";
         }
       },
       { threshold: 0, rootMargin: "0px 0px -35px 0px" },

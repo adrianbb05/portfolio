@@ -11,7 +11,7 @@ import {
 import { type StackSlide } from "@/lib/content";
 import { TechCards } from "@/components/technologies/tech-cards";
 
-const SPEED_PX_PER_SEC = 46;
+const SPEED_PX_PER_SEC = 28;
 const RESUME_DELAY_MS = 1200;
 
 export function StackCarousel({ slide }: { slide: StackSlide }) {

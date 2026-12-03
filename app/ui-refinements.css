@@ -406,7 +406,7 @@ article[id] {
   z-index: 1;
   object-fit: contain;
   filter: drop-shadow(0 18px 25px #0006);
-  transition: transform 0.35s ease;
+  transition: transform 0.5s ease;
 }
 .case-study-art .project-logo-erasmuscompass {
   width: min(70%, 320px);
@@ -574,15 +574,16 @@ article[id] {
 }
 .github-profile-strip dl > div {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   min-width: 0;
 }
 .github-profile-strip dt {
   color: var(--muted);
 }
 .github-profile-strip dd {
+  order: -1;
   margin: 0;
   font:
     600 27px/1 var(--font-heading),
@@ -611,7 +612,7 @@ article[id] {
 }
 .github-dashboard[data-visible="true"] .github-total-rule span,
 .github-dashboard[data-visible="true"] .github-pr-track span {
-  animation: github-draw-line 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: github-draw-line 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .github-dashboard[data-visible="true"] .github-pr-row:last-child .github-pr-track span {
   animation-delay: 150ms;
@@ -664,7 +665,7 @@ article[id] {
   }
 }
 .github-commits[data-visible="true"] ul::before {
-  animation: github-draw-timeline 900ms ease-out both;
+  animation: github-draw-timeline 1.5s ease-out both;
 }
 .github-commits li a {
   display: flex;
@@ -710,13 +711,6 @@ article[id] {
   }
   .github-profile-strip dl {
     gap: 18px;
-  }
-  .github-profile-strip dl > div {
-    display: block;
-  }
-  .github-profile-strip dt {
-    display: block;
-    margin-bottom: 6px;
   }
 }
 .stack-contexts {
@@ -843,8 +837,8 @@ article[id] {
   opacity: 0;
   transform: translateY(28px);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 1.15s ease,
+    transform 1.15s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .reveal[data-reveal="true"][data-variant="from-left"] {
   transform: translateX(-32px);
@@ -858,8 +852,24 @@ article[id] {
 .reveal[data-reveal="true"][data-variant="fade"] {
   transform: none;
 }
+.reveal[data-reveal="true"][data-direction="up"] {
+  transform: translateY(-28px);
+}
+.reveal[data-reveal="true"][data-direction="up"][data-variant="from-left"] {
+  transform: translateX(32px);
+}
+.reveal[data-reveal="true"][data-direction="up"][data-variant="from-right"] {
+  transform: translateX(-32px);
+}
+.reveal[data-reveal="true"][data-direction="up"][data-variant="scale"] {
+  transform: scale(1.035);
+}
+.reveal[data-reveal="true"][data-direction="up"][data-variant="fade"] {
+  transform: none;
+}
 .reveal[data-visible="true"],
-.reveal[data-visible="true"][data-variant] {
+.reveal[data-visible="true"][data-variant],
+.reveal[data-visible="true"][data-direction="up"][data-variant] {
   opacity: 1;
   transform: none;
   transition-delay: var(--reveal-delay);
@@ -868,10 +878,14 @@ article[id] {
   opacity: 0;
   translate: 0 16px;
   transition:
-    opacity 0.55s ease,
-    translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 0.9s ease,
+    translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.reveal[data-visible="true"] .project-card {
+.reveal[data-reveal="true"][data-direction="up"] .project-card {
+  translate: 0 -16px;
+}
+.reveal[data-visible="true"] .project-card,
+.reveal[data-visible="true"][data-direction="up"] .project-card {
   opacity: 1;
   translate: 0 0;
 }
@@ -1041,12 +1055,15 @@ article[id] {
       [data-variant="from-right"],
       [data-variant="scale"],
       [data-variant="fade"]
-    ) {
+    ),
+  .reveal[data-reveal="true"][data-direction="up"],
+  .reveal[data-reveal="true"][data-direction="up"][data-variant] {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .reveal[data-reveal="true"] .project-card {
+  .reveal[data-reveal="true"] .project-card,
+  .reveal[data-reveal="true"][data-direction="up"] .project-card {
     opacity: 1;
     translate: none;
     transition: none;
