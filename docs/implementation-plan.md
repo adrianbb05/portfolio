@@ -14,6 +14,8 @@ GitHub update · 2026-12-03: Add a localized GitHub section after Technologies w
 
 GitHub history update · 2026-12-03: Show searchable public authored commit count, created pull request count, and merged pull requests authored by Adrián. These GitHub search totals have no date filter; commit search covers default branches only. Public access, search indexing, and query completeness also limit the totals. Omit a total when GitHub reports incomplete results or an error. Do not equate merged PRs with every merge commit or with PRs merged by Adrián as a maintainer.
 
+GitHub visual update · 2026-12-03: Present the commit total as a large animated number, compare pull request counts with data-scaled bars, display profile counts in a quiet strip, and show recent commits on a timeline. Animate once in view, respect reduced motion, keep final numbers in server-rendered HTML, and retain the public-data scope note.
+
 Identity update · 2026-11-30: The initial abstract hub and WebGL sculpture were superseded by the lambda logo direction below.
 
 Brand update · 2026-11-30: Adrián selected **Adrián Batista Beringer** as the public name and rejected the operating-system presentation. The header, footer, and metadata use his name; the terminal is removed from the live layout. Retain the graphite/lime palette and the engineering/product identity without OS language or controls.

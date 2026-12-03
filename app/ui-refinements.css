@@ -469,36 +469,152 @@ article[id] {
   flex: none;
   margin-bottom: 48px;
 }
-.github-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 12px;
-}
 .github-scope {
   color: var(--muted);
   font-size: 12px;
   margin-bottom: 46px;
 }
-.github-stat {
+.github-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+.github-total {
   min-width: 0;
-  padding: 26px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  padding: 30px 42px 32px 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
 }
-.github-stat strong {
+.github-metric-label,
+.github-pr-row-head > span,
+.github-profile-strip dt {
+  color: #bfc9ce;
   font:
-    600 clamp(32px, 4vw, 52px)/1 var(--font-heading),
-    sans-serif;
-  letter-spacing: -0.06em;
-  color: var(--accent);
+    600 12px/1.5 var(--font-mono),
+    monospace;
+  letter-spacing: 0.02em;
 }
-.github-stat span {
+.github-total strong {
+  color: var(--accent);
+  font:
+    600 clamp(72px, 9vw, 142px)/0.9 var(--font-heading),
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.08em;
+  overflow-wrap: anywhere;
+}
+.github-total-rule {
+  width: min(100%, 430px);
+  height: 2px;
+  background: var(--border);
+}
+.github-total-rule span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+}
+.github-pr-flow {
+  min-width: 0;
+  padding: 30px 0 32px 42px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+.github-pr-flow h3 {
+  margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font:
+    600 13px/1.4 var(--font-mono),
+    monospace;
+  letter-spacing: 0.02em;
+}
+.github-pr-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 8px;
+}
+.github-pr-row-head strong {
+  color: var(--foreground);
+  font:
+    600 35px/1 var(--font-heading),
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+}
+.github-pr-track {
+  height: 8px;
+  overflow: hidden;
+  background: var(--border);
+}
+.github-pr-track span {
+  display: block;
+  width: var(--bar-width);
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+}
+.github-pr-row:last-child .github-pr-track span {
+  background: #e9edf0;
+}
+.github-profile-strip dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 0 16px;
+}
+.github-profile-strip dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.github-profile-strip dt {
+  color: var(--muted);
+}
+.github-profile-strip dd {
+  margin: 0;
+  font:
+    600 27px/1 var(--font-heading),
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+}
+.github-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@keyframes github-draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.github-dashboard[data-visible="true"] .github-total-rule span,
+.github-dashboard[data-visible="true"] .github-pr-track span {
+  animation: github-draw-line 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.github-dashboard[data-visible="true"] .github-pr-row:last-child .github-pr-track span {
+  animation-delay: 150ms;
 }
 .github-commits h3 {
   font-size: clamp(24px, 3vw, 34px);
@@ -506,12 +622,49 @@ article[id] {
 }
 .github-commits ul {
   list-style: none;
-  padding: 0;
+  position: relative;
+  padding: 0 0 0 28px;
   margin: 0;
-  border-top: 1px solid var(--border);
+}
+.github-commits ul::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 24px;
+  bottom: 24px;
+  width: 1px;
+  background: var(--border);
+  transform-origin: top center;
 }
 .github-commits li {
+  position: relative;
   border-bottom: 1px solid var(--border);
+}
+.github-commits li::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 27px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--background);
+  z-index: 1;
+}
+.github-commits li:first-child::before {
+  background: var(--accent);
+}
+@keyframes github-draw-timeline {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.github-commits[data-visible="true"] ul::before {
+  animation: github-draw-timeline 900ms ease-out both;
 }
 .github-commits li a {
   display: flex;
@@ -542,6 +695,29 @@ article[id] {
 }
 .github-notice {
   color: var(--muted);
+}
+@media (max-width: 800px) {
+  .github-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .github-total {
+    padding-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .github-pr-flow {
+    border-left: 0;
+    padding: 28px 0 32px;
+  }
+  .github-profile-strip dl {
+    gap: 18px;
+  }
+  .github-profile-strip dl > div {
+    display: block;
+  }
+  .github-profile-strip dt {
+    display: block;
+    margin-bottom: 6px;
+  }
 }
 .stack-contexts {
   display: grid;
@@ -806,21 +982,27 @@ article[id] {
     display: inline-flex;
     margin: -10px 0 34px;
   }
-  .github-stats {
-    gap: 8px;
-    margin-bottom: 12px;
-  }
   .github-scope {
     margin-bottom: 36px;
   }
-  .github-stat {
-    padding: 16px 10px;
+  .github-total {
+    padding-block: 22px 26px;
   }
-  .github-stat strong {
-    font-size: 31px;
+  .github-total strong {
+    font-size: clamp(64px, 18vw, 90px);
   }
-  .github-stat span {
-    font-size: 11px;
+  .github-pr-flow {
+    gap: 24px;
+  }
+  .github-profile-strip dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+  }
+  .github-profile-strip dd {
+    font-size: 25px;
+  }
+  .github-commits h3 {
+    font-size: 25px;
   }
   .stack-contexts {
     gap: 36px;
@@ -841,6 +1023,11 @@ article[id] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .github-dashboard[data-visible="true"] .github-total-rule span,
+  .github-dashboard[data-visible="true"] .github-pr-track span,
+  .github-commits[data-visible="true"] ul::before {
+    animation: none;
+  }
   .tech-carousel-viewport {
     mask-image: none;
     cursor: auto;
