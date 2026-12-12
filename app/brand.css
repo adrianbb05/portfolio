@@ -89,30 +89,6 @@
   height: 72%;
   filter: drop-shadow(0 0 18px #b6f36a3d);
 }
-.brand-concept {
-  position: absolute;
-  bottom: 8%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 13px;
-  flex-wrap: wrap;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  color: #d3ded5;
-  font:
-    600 13px/1.4 var(--font-body),
-    sans-serif;
-  text-align: center;
-  width: 100%;
-}
-.brand-concept li + li::before {
-  content: "→";
-  display: inline-block;
-  margin-right: 13px;
-  color: var(--accent);
-}
 @media (prefers-reduced-motion: no-preference) {
   .brand-logo-frame {
     animation: brand-frame-enter 1.4s ease-out both;
@@ -169,11 +145,86 @@
   .brand-logo-frame {
     width: min(58%, 210px);
   }
-  .brand-concept {
-    gap: 8px;
-    font-size: 11px;
+}
+
+.lambda-story {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) minmax(240px, 0.8fr);
+  align-items: center;
+  gap: 28px;
+  padding: 38px 48px;
+  border: 1px solid var(--border);
+  border-top: 0;
+  background: var(--surface);
+}
+.lambda-story-symbol {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+.lambda-story-copy h2 {
+  margin: 0 0 8px;
+  font:
+    600 22px/1.2 var(--font-heading),
+    sans-serif;
+}
+.lambda-story-copy p {
+  max-width: 580px;
+  margin: 0;
+  color: #b7c1c8;
+  font:
+    400 14px/1.6 var(--font-body),
+    sans-serif;
+}
+.lambda-story-steps {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--foreground);
+  font:
+    600 13px/1.4 var(--font-body),
+    sans-serif;
+}
+.lambda-story-steps li + li::before {
+  content: "→";
+  margin-right: 8px;
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .lambda-story {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 18px;
+    padding: 30px 32px;
   }
-  .brand-concept li + li::before {
-    margin-right: 8px;
+  .lambda-story-symbol {
+    width: 48px;
+    height: 48px;
+  }
+  .lambda-story-steps {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 600px) {
+  .lambda-story {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 28px 20px;
+  }
+  .lambda-story-symbol {
+    width: 40px;
+    height: 40px;
+  }
+  .lambda-story-copy h2 {
+    font-size: 20px;
+  }
+  .lambda-story-steps {
+    grid-column: 1;
+    margin-top: 4px;
   }
 }

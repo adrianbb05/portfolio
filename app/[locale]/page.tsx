@@ -4,6 +4,7 @@ import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
+import { LambdaStory } from "@/components/sections/lambda-story";
 import { GitHubActivity, GitHubActivityFallback } from "@/components/sections/github-activity";
 import { Projects } from "@/components/sections/projects";
 import { Technologies } from "@/components/sections/technologies";
@@ -38,6 +39,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
       />
       <Hero locale={locale} />
+      <LambdaStory locale={locale} />
       <About locale={locale} />
       <Experience locale={locale} />
       <Projects locale={locale} />

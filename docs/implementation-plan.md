@@ -24,6 +24,12 @@ Logo update · 2026-11-30: Adrián chose **Adrián Batista** for the compact log
 
 Motion update · 2026-11-30: Replace the WebGL hero sculpture with a flat lambda logo that draws in once and stays static for reduced-motion visitors. Explain the mark in the hero as a path from problem to code to a product people use, localized in EN/DE/ES. Remove the extra identity visual from Technologies. Its carousels scroll automatically, pause only for horizontal scrolling or dragging, and resume after interaction; reduced-motion visitors get a stationary, manually scrollable list.
 
+Lambda story update · 2026-12-12: Explain the mark through Adrián's confirmed Java experience and a short static problem → code → useful product sequence in a section after the hero, localized in EN/DE/ES. Keep the hero's initial view focused on the introduction and mark.
+
+Sequence refinement · 2026-12-12: Show the problem → code → useful product sequence only in the section after the hero. The hero visual contains the mark alone, and the story paragraph explains the symbol without repeating the three steps.
+
+Outcome wording update · 2026-12-12: Use “Practical solution” / “Praktische Lösung” / “Solución práctica” as the final step in the lambda story.
+
 Content update · 2026-11-29: Adrián supplied his birth date, 23 March 2005, for the About section. Age is calculated from that date in the browser. The Experience timeline uses the month and year dates from his approved profile; details without evidence remain omitted.
 
 Stack update · 2026-11-30: Adrián confirmed GitHub for ErasmusCompass and ApplAI and GitLab for job experience. The professional stack remains unassigned to an individual employer or role.

@@ -16,7 +16,7 @@ export function Hero({ locale }: { locale: Locale }) {
         <p>{t.heroText}</p>
       </div>
       <div className="hero-visual">
-        <BrandObject locale={locale} />
+        <BrandObject />
       </div>
     </section>
   );

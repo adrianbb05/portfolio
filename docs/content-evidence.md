@@ -32,6 +32,7 @@ Additional GitHub counts · 2026-12-03: Public authored commits use the total fr
 | Contact details and language information from the supplied résumé may be used | Languages are self-reported; do not imply certificates or formal proof of proficiency. |
 | Featured project cards: ErasmusCompass and ApplAI | Interpret Adrián's “Apply” as ApplAI given the immediately preceding ApplAI description; confirm only if he meant a different project. Do not add other public repositories as featured projects without a separate selection. |
 | Job experience technologies: REST, Java, Spring Boot, React, SQL, Docker, and Traefik | Adrián directly supplied these for the Tech Stack section on 2026-11-29. The list is not assigned to a specific employer, role, or project. |
+| Java experience as context for the lambda mark | Adrián confirmed in conversation on 2026-12-12 that he has experience with Java. This supports a personal explanation of the symbol, without claiming when or why he first learned it. |
 | GitHub for ErasmusCompass and ApplAI; GitLab for job experience | Adrián directly supplied these additions for the Tech Stack section on 2026-11-30. GitLab is not assigned to a specific employer, role, or project. |
 
 ### ApplAI: owner-provided project account
