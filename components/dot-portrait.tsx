@@ -10,6 +10,9 @@ const ASSEMBLE_MS = 1500;
 const STAGGER_MS = 700;
 const POINTER_RADIUS = 300;
 const POINTER_PUSH = 95;
+/** Larger on touch, so the movement stays visible around the fingertip. */
+const TOUCH_RADIUS = 460;
+const TOUCH_PUSH = 150;
 const SPRING = 0.035;
 const DAMPING = 0.86;
 const STEP_MS = 1000 / 120;
@@ -76,14 +79,13 @@ function animatePortrait(frame: HTMLElement, canvas: HTMLCanvasElement) {
 
   const abort = new AbortController();
   const { signal } = abort;
-  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   let groups: DotGroup[] = [];
   let phase: "loading" | "waiting" | "assembling" | "settled" = "loading";
   let inView = false;
   let startedAt = 0;
   let request = 0;
   let lastFrame = 0;
-  let pointer: { x: number; y: number } | null = null;
+  let pointer: { x: number; y: number; radius: number; push: number } | null = null;
 
   const resize = () => {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -132,8 +134,8 @@ function animatePortrait(frame: HTMLElement, canvas: HTMLCanvasElement) {
             const dx = x - pointer.x;
             const dy = y - pointer.y;
             const distance = Math.hypot(dx, dy);
-            if (distance > 0 && distance < POINTER_RADIUS) {
-              const push = (1 - distance / POINTER_RADIUS) ** 1.5 * POINTER_PUSH * dot.strength;
+            if (distance > 0 && distance < pointer.radius) {
+              const push = (1 - distance / pointer.radius) ** 1.5 * pointer.push * dot.strength;
               const angle = Math.atan2(dy, dx) + dot.drift;
               targetX = Math.cos(angle) * push;
               targetY = Math.sin(angle) * push;
@@ -194,6 +196,8 @@ function animatePortrait(frame: HTMLElement, canvas: HTMLCanvasElement) {
     if (signal.aborted) {
       return;
     }
+    // Only now may touches move the dots instead of scrolling the page.
+    frame.dataset.interactive = "true";
     if (inView) {
       // Already being looked at: do not scatter a portrait the visitor can see.
       phase = "settled";
@@ -225,40 +229,41 @@ function animatePortrait(frame: HTMLElement, canvas: HTMLCanvasElement) {
   visible.observe(frame);
   nearby.observe(frame);
 
-  if (canHover) {
-    frame.addEventListener(
-      "pointermove",
-      (event) => {
-        if (phase !== "settled") {
-          return;
-        }
-        const bounds = canvas.getBoundingClientRect();
-        pointer = {
-          x: ((event.clientX - bounds.left) / bounds.width) * WIDTH,
-          y: ((event.clientY - bounds.top) / bounds.height) * HEIGHT,
-        };
-        if (!frame.dataset.animating) {
-          resize();
-          frame.dataset.animating = "true";
-        }
-        wake();
-      },
-      { signal },
-    );
-    frame.addEventListener(
-      "pointerleave",
-      () => {
-        pointer = null;
-        if (phase === "settled" && frame.dataset.animating) {
-          wake();
-        }
-      },
-      { signal },
-    );
-  }
+  const follow = (event: PointerEvent) => {
+    if (phase !== "settled" || !event.isPrimary) {
+      return;
+    }
+    const touch = event.pointerType === "touch";
+    const bounds = canvas.getBoundingClientRect();
+    pointer = {
+      x: ((event.clientX - bounds.left) / bounds.width) * WIDTH,
+      y: ((event.clientY - bounds.top) / bounds.height) * HEIGHT,
+      radius: touch ? TOUCH_RADIUS : POINTER_RADIUS,
+      push: touch ? TOUCH_PUSH : POINTER_PUSH,
+    };
+    if (!frame.dataset.animating) {
+      resize();
+      frame.dataset.animating = "true";
+    }
+    wake();
+  };
+  // Also fires when a finger is lifted or the browser cancels the touch.
+  const release = (event: PointerEvent) => {
+    if (!event.isPrimary) {
+      return;
+    }
+    pointer = null;
+    if (phase === "settled" && frame.dataset.animating) {
+      wake();
+    }
+  };
+  frame.addEventListener("pointerdown", follow, { signal });
+  frame.addEventListener("pointermove", follow, { signal });
+  frame.addEventListener("pointerleave", release, { signal });
 
   return () => {
     abort.abort();
+    delete frame.dataset.interactive;
     nearby.disconnect();
     visible.disconnect();
     cancelAnimationFrame(request);

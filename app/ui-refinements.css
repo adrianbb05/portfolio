@@ -209,6 +209,10 @@ article[id] {
   inset: 0;
   height: 100%;
 }
+/* A finger on the portrait moves the dots; two-finger zoom still works. */
+.dot-portrait[data-interactive] {
+  touch-action: pinch-zoom;
+}
 .dot-portrait[data-animating] img {
   opacity: 0;
 }
