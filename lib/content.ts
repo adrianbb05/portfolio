@@ -70,6 +70,7 @@ export const copy = {
     aboutSecondary:
       "After completing vocational training in application development, I now combine my studies with professional software development and independent product work.",
     aboutAgeUnit: "years old",
+    aboutPortraitAlt: "Portrait of Adrián Batista Beringer drawn in small dots",
     aboutLanguage: "Languages",
     aboutLanguages: [
       { code: "ES", name: "Spanish", level: "Native or bilingual" },
@@ -284,6 +285,7 @@ export const copy = {
     aboutSecondary:
       "Nach meiner Ausbildung zum Fachinformatiker für Anwendungsentwicklung verbinde ich heute mein Studium mit beruflicher Softwareentwicklung und der Arbeit an eigenen Produkten.",
     aboutAgeUnit: "Jahre alt",
+    aboutPortraitAlt: "Porträt von Adrián Batista Beringer aus kleinen Punkten",
     aboutLanguage: "Sprachen",
     aboutLanguages: [
       { code: "ES", name: "Spanisch", level: "Muttersprachlich oder zweisprachig" },
@@ -503,6 +505,7 @@ export const copy = {
     aboutSecondary:
       "Después de formarme como técnico en desarrollo de aplicaciones, ahora compagino la universidad con mi trabajo como desarrollador y con proyectos propios.",
     aboutAgeUnit: "años",
+    aboutPortraitAlt: "Retrato de Adrián Batista Beringer formado por pequeños puntos",
     aboutLanguage: "Idiomas",
     aboutLanguages: [
       { code: "ES", name: "Español", level: "Nativo o bilingüe" },

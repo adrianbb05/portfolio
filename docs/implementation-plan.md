@@ -30,6 +30,8 @@ Sequence refinement · 2026-12-12: Show the problem → code → useful product 
 
 Outcome wording update · 2026-12-12: Use “Practical solution” / “Praktische Lösung” / “Solución práctica” as the final step in the lambda story.
 
+Portrait update · 2026-12-26: Show Adrián's portrait in About as a grid of clearly separate dots, not a photorealistic halftone, in the foreground color with a lime outline. `public/portrait/adrian-dots.svg` is both the static image and the particle data. The dots assemble once when the section scrolls into view and scatter away from a mouse pointer and spring back. Reduced-motion visitors and visitors without JavaScript get the static SVG. The lambda remains the only hero visual.
+
 Content update · 2026-11-29: Adrián supplied his birth date, 23 March 2005, for the About section. Age is calculated from that date in the browser. The Experience timeline uses the month and year dates from his approved profile; details without evidence remain omitted.
 
 Stack update · 2026-11-30: Adrián confirmed GitHub for ErasmusCompass and ApplAI and GitLab for job experience. The professional stack remains unassigned to an individual employer or role.

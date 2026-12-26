@@ -1,4 +1,5 @@
 import { Age } from "@/components/age";
+import { DotPortrait } from "@/components/dot-portrait";
 import { LanguageOverview } from "@/components/language-overview";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/site";
@@ -18,6 +19,7 @@ export function About({ locale }: { locale: Locale }) {
               <Age label={t.aboutAgeUnit} />
             </div>
           </div>
+          <DotPortrait alt={t.aboutPortraitAlt} />
           <LanguageOverview languages={t.aboutLanguages} label={t.aboutLanguage} />
         </div>
       </Reveal>

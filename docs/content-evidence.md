@@ -76,7 +76,7 @@ The `erasmus-compass.org` search results refer to a different domain and must no
 2. Can Adrián share a safe ApplAI README/export, PR list, screenshots, and current status so the 10-PR count and implementation details can be independently checked? Which challenges or lessons learned should the case study include?
 3. What is ErasmusCompass's current status, and which screenshots or other assets may be used? The supplied compass icon is approved for use in the portfolio.
 4. Confirm that “Apply” meant ApplAI. ErasmusCompass and ApplAI are the selected featured projects; no other personal GitHub repository is currently selected for a project card.
-5. Which interests, hobbies, values, ambitions, photo, downloadable résumé, and availability statement does Adrián want public? The name, email, and LinkedIn URL are confirmed.
+5. Which interests, hobbies, values, ambitions, downloadable résumé, and availability statement does Adrián want public? The name, email, and LinkedIn URL are confirmed. On 2026-12-26 Adrián supplied a photo and asked for a dot portrait made from it in About; the original photo is not stored in this repository.
 6. Does Adrián have reviewed German and Spanish wording for personal and project content, or should translations be drafted for approval?
 
 ## Publication rule
